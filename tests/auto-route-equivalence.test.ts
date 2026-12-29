@@ -9,7 +9,7 @@ import { SNAPSHOT } from './golden/auto-route-records.ts'
 
 const auto = (o: Record<string, unknown> = {}) => ({ policy: 'auto', ...o })
 const hard = judge({ tier: 'T3', complexity: 'complex' })
-const round = async ($: any, h: any, text: string, turnId: string, model = 'claude-sonnet-5-5') => {
+const round = async ($: any, h: any, text: string, turnId: string, model = 'claude-sonnet-5-6') => {
   await h.submit($, text)
   await h.step($, model, undefined, { turnId })
   await h.complete($, model, undefined, 'done', { turnId })
@@ -46,7 +46,7 @@ const CASES: Case[] = [
   },
   {
     name: 'low confidence never downgrades', setup: auto({ judge: (p: string) => judge(p.includes('typo') ? { tier: 'T0', complexity: 'trivial', confidence: 0.2, newTask: true } : { tier: 'T3', complexity: 'complex' }), effortJudge: (p: string) => (/typo/.test(p) ? says('haiku', 'low')(p) : says('opus', 'high')(p)) }),
-    run: async ($, h) => { await round($, h, 'design the sharding plan', 't1', 'claude-opus-5-5'); await round($, h, 'fix the typo in the readme', 't2', 'claude-opus-5-5') },
+    run: async ($, h) => { await round($, h, 'design the sharding plan', 't1', 'claude-opus-5-6'); await round($, h, 'fix the typo in the readme', 't2', 'claude-opus-5-6') },
   },
   { name: 'am:opus fixes the model', setup: auto({ judge: hard, effortJudge: perModel({ opus: ['opus', 'high'] }) }), run: async ($, h) => { await round($, h, 'am:opus outline the cache layer', 't1') } },
   { name: 'effort command on the running model', setup: auto({ effortJudge: says('sonnet', 'medium') }), run: async ($, h) => { await round($, h, 'add a flag', 't1'); await round($, h, 'use high effort: now wire the flag through', 't2') } },
@@ -61,7 +61,7 @@ const CASES: Case[] = [
     run: async ($, h) => { await round($, h, 'refactor the gateway id helpers', 't1'); await round($, h, 'are you sure? you missed the edge cases in the id parser', 't2') },
   },
   { name: 'executor shadow route', setup: auto({ config: { executor: 'sonnet', activation: 'always' }, judge: hard, effortJudge: perModel({ sonnet: ['opus', 'high'], opus: ['opus', 'high'] }) }), run: async ($, h) => { await round($, h, 'design the cache layer', 't1'); await round($, h, 'continue', 't2') } },
-  { name: 'routeModels false keeps the app model', setup: { policy: 'auto', model: 'claude-opus-5-5', config: { routeModels: false }, judge: hard }, run: async ($, h) => { await round($, h, 'design the cache layer', 't1', 'claude-opus-5-5') } },
+  { name: 'routeModels false keeps the app model', setup: { policy: 'auto', model: 'claude-opus-5-6', config: { routeModels: false }, judge: hard }, run: async ($, h) => { await round($, h, 'design the cache layer', 't1', 'claude-opus-5-6') } },
   {
     name: 'learned buckets start on opus', setup: auto({ config: { learning: true }, judge: judge({ tier: 'T2', newTask: true, confidence: 0.9 }), effortJudge: says('sonnet', 'high') }),
     run: async ($, h) => { await round($, h, 'add a retry counter to the client', 't1'); await round($, h, 'that is wrong, it still fails', 't2'); await round($, h, 'write a parser for the config format', 't3'); await round($, h, 'no, that broke the build', 't4'); await round($, h, 'add a cache layer to the fetcher', 't5') },

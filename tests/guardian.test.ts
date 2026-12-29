@@ -45,7 +45,7 @@ describe('Guardian: off, shadow, on', () => {
   })
 
   test('outside AutoMode the guardian is idle unless everySession is set', async ($, on) => {
-    const h = harness(on, { model: 'claude-opus-5-5', config: on_() })
+    const h = harness(on, { model: 'claude-opus-5-6', config: on_() })
     await h.start($); await h.submit($, 'map the uploader'); await h.turnStart($)
     await stretch($, h, C.warnRequests + 2, 0)
     await h.complete($)
@@ -55,20 +55,20 @@ describe('Guardian: off, shadow, on', () => {
 
 describe('Guardian: every session (ordinary Opus keeps its model and effort)', () => {
   test('with everySession the guardian works in a plain Opus session and changes neither model nor effort, and calls no judge', async ($, on) => {
-    const h = harness(on, { model: 'claude-opus-5-5', config: on_({ everySession: true }) })
+    const h = harness(on, { model: 'claude-opus-5-6', config: on_({ everySession: true }) })
     await h.start($); await h.submit($, 'map the uploader'); await h.turnStart($)
     await stretch($, h, C.warnRequests + 2, 0)
-    await h.complete($, 'claude-opus-5-5')
+    await h.complete($, 'claude-opus-5-6')
     expect(guardianRecords(h.writes).some((x) => x.event === 'turn')).toBe(true)
-    expect(h.steps.every((s: any) => s.model === 'claude-sonnet-5-5' && s.effort === 'medium')).toBe(true) // exactly what the test sent
+    expect(h.steps.every((s: any) => s.model === 'claude-sonnet-5-6' && s.effort === 'medium')).toBe(true) // exactly what the test sent
     expect(h.judged.length + h.effortJudged.length).toBe(0)
   })
 
   test('one turn is accounted once: a single turn record, so no doubled hook', async ($, on) => {
-    const h = harness(on, { model: 'claude-opus-5-5', config: on_({ everySession: true }) })
+    const h = harness(on, { model: 'claude-opus-5-6', config: on_({ everySession: true }) })
     await h.start($); await h.submit($, 'map the uploader'); await h.turnStart($)
     await stretch($, h, 3, 0)
-    await h.complete($, 'claude-opus-5-5')
+    await h.complete($, 'claude-opus-5-6')
     expect(guardianRecords(h.writes).filter((x) => x.event === 'turn').length).toBe(1)
   })
 })
@@ -409,10 +409,10 @@ describe('Guardian: checkpoint corruption and recovery', () => {
     const h = harness(on, { config: on_(), bash: () => ({ result: { stdout: 'all tests pass', stderr: '' }, text: 'all tests pass' }) })
     await h.start($); await h.submit($, 'finish the export')
     for (const turnId of ['t1', 't2']) {
-      await h.step($, 'claude-sonnet-5-5', undefined, { turnId })
+      await h.step($, 'claude-sonnet-5-6', undefined, { turnId })
       await $.tool.call({ tool: 'Edit', file_path: '/repo/x.ts', old_string: 'a', new_string: turnId })
       await $.tool.call({ tool: 'Bash', command: 'npm test' })
-      h.setUsage({ context: 450_000 }); await h.complete($, 'claude-sonnet-5-5', undefined, 'done', { turnId })
+      h.setUsage({ context: 450_000 }); await h.complete($, 'claude-sonnet-5-6', undefined, 'done', { turnId })
     }
     const file = Object.keys(h.writes).find((k) => /\/checkpoints\/.+\/sess-\d+\.json$/.test(k))!
     expect(typeof JSON.parse(h.writes[file]).sum).toBe('string')
@@ -551,8 +551,8 @@ describe('Guardian: automatic compaction at the turn end (auto, autoCompact)', (
     await $.tool.call({ tool: 'Bash', command: 'npm test' })
     h.setUsage({ context: 400_000 }); await h.complete($) // task 1 ends on a passing check at 400k
     await h.submit($, 'now write the README for the CLI') // a new task begins at 400k: that context is stale for it
-    await h.step($, 'claude-sonnet-5-5', undefined, { turnId: 't2' }); h.setUsage({ context: 450_000 })
-    await h.complete($, 'claude-sonnet-5-5', undefined, 'done', { turnId: 't2' })
+    await h.step($, 'claude-sonnet-5-6', undefined, { turnId: 't2' }); h.setUsage({ context: 450_000 })
+    await h.complete($, 'claude-sonnet-5-6', undefined, 'done', { turnId: 't2' })
     const r = guardianRecords(h.writes)
     expect(r.some((x) => x.event === 'compacted')).toBe(true)
     expect(h.suggestions.some((x: string) => x.startsWith('/compact'))).toBe(false)
@@ -568,8 +568,8 @@ describe('Guardian: resume in a new process keeps the task state', () => {
     // The process restarts: module state is gone, the session id is the same.
     h.setSession('sess-R')
     await h.submit($, 'now write the README for the CLI')
-    await h.step($, 'claude-sonnet-5-5', undefined, { turnId: 't2' }); h.setUsage({ context: 450_000 })
-    await h.complete($, 'claude-sonnet-5-5', undefined, 'done', { turnId: 't2' })
+    await h.step($, 'claude-sonnet-5-6', undefined, { turnId: 't2' }); h.setUsage({ context: 450_000 })
+    await h.complete($, 'claude-sonnet-5-6', undefined, 'done', { turnId: 't2' })
     expect(guardianRecords(h.writes).some((x) => x.event === 'compacted')).toBe(true)
   })
 })

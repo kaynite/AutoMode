@@ -35,7 +35,7 @@ export type Verdict = { path: Path; effort: Effort; why: string; by: 'judge' | '
 
 const DEFAULTS = {
   router: 'judge',
-  pickerModel: 'claude-sonnet-5-5[1m]',
+  pickerModel: 'claude-sonnet-5-6[1m]',
   workflowName: 'automode:run',
   standardMode: 'discover',
   reviewPolicy: 'risk',
@@ -170,8 +170,8 @@ export function contextFor(v: Verdict, cfg: Config, risks: string[], sourceVersi
   }
 }
 
-// cacheSafe: on the 5.5 models an effort change between requests keeps the prompt cache.
-const cacheSafe = (model: string) => /(sonnet|opus)-5-5/.test(model)
+// cacheSafe: on the 5.5 and 5.6 models an effort change between requests keeps the prompt cache.
+const cacheSafe = (model: string) => /(sonnet|opus)-5-[56]/.test(model)
 
 // Module state. A reload starts it over, which only means the next prompt is judged again.
 let cfg: Config = DEFAULTS

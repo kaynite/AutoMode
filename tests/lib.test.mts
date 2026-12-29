@@ -270,7 +270,7 @@ test('policy: switch check gates', () => {
 test('authority: generate then constrain, with owners', () => {
   const sw = base()
   const r1 = resolve({ floor: noFloor, candidate: cand('T1'), current: null, switchInput: sw })
-  assert.equal(r1.owner, 'judge'); assert.equal(r1.model, 'claude-sonnet-5-5')
+  assert.equal(r1.owner, 'judge'); assert.equal(r1.model, 'claude-sonnet-5-6')
   // The cache policy never blocks the judge at a low-penalty point.
   const r2 = resolve({ floor: noFloor, candidate: cand('T0'), current: routeFor('T3'), switchInput: base({ cache: cache({ lastRequestAt: null }) }) })
   assert.equal(r2.tier, 'T0')
@@ -385,6 +385,8 @@ test('mode and provider', () => {
   assert.equal(providerOf({ CLAUDE_CODE_USE_VERTEX: '1' }), 'vertex')
   assert.equal(providerOf({ CLAUDE_CODE_USE_VERTEX: '0' }), 'anthropic')
   assert.equal(effortSharesCache({}, 'claude-sonnet-5-5'), true)
+  assert.equal(effortSharesCache({}, 'claude-sonnet-5-6'), true)
+  assert.equal(effortSharesCache({}, 'claude-opus-5-6'), true)
   assert.equal(effortSharesCache({ CLAUDE_CODE_USE_VERTEX: '1' }, 'claude-sonnet-5-5'), false)
   assert.equal(effortSharesCache({ CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS: '1' }, 'claude-sonnet-5-5'), false)
   assert.equal(ttlMs({}, 'anthropic', true), HOUR)
@@ -401,7 +403,7 @@ test('records: the next prompt as a satisfaction signal', () => {
 // ---------------------------------------------------------------- V4 engine: optimizer, effort, consult
 
 import { optimize, demandOf, tierOf, candidates, adequacy, acceptable, remainingWork, FLOOR_CAPABILITY, attemptCost, CAPABILITY } from '../hooks/lib/optimizer.ts'
-import { effortFor, isFollowUp, endsOnQuestion, keepsRoute, looksLikeRedo, helperEffort, thinkingOf } from '../hooks/lib/effort.ts'
+import { effortFor, isFollowUp, endsOnQuestion, keepsRoute, looksLikeRedo, helperEffort, thinkingOf, takesEffort } from '../hooks/lib/effort.ts'
 import { consultOrSwitch } from '../hooks/lib/strategy.ts'
 
 const coldCache = (prefix) => ({ model: null, effort: null, prefixTokens: prefix, lastRequestAt: null, ttlMs: HOUR, effortSharesCache: true })
@@ -790,6 +792,20 @@ test('continuity: a model outside the table is assumed lost, and provider spelli
   assert.equal(continuity('claude-fable-5-1', 'claude-opus-5-5', 'anthropic'), 'lost')
   assert.equal(continuity('claude-sonnet-5-5[1m]', 'claude-opus-5-5', 'anthropic'), 'kept')
   assert.equal(continuity('us.anthropic.claude-haiku-5-5-v1:0', 'us.anthropic.claude-sonnet-5-5-v1:0', 'vertex'), 'kept')
+})
+
+test('continuity: 5.6 reads 5.5, no 5.5 reads 5.6, and Sonnet 5.6 does not read Opus 5.6', () => {
+  const c = (from, to, p = 'anthropic') => continuity(`claude-${from}`, `claude-${to}`, p)
+  assert.equal(c('opus-5-6', 'opus-5-5'), 'lost')
+  assert.equal(c('sonnet-5-6', 'sonnet-5-5'), 'lost')
+  assert.equal(c('sonnet-5-5', 'opus-5-6'), 'kept')
+  assert.equal(c('opus-5-5', 'sonnet-5-6'), 'kept')
+  assert.equal(c('opus-5-5', 'sonnet-5-6', 'bedrock'), 'lost')
+  assert.equal(c('sonnet-5-6', 'opus-5-6'), 'kept')
+  assert.equal(c('opus-5-6', 'sonnet-5-6'), 'lost')
+  assert.equal(c('haiku-5-5', 'sonnet-5-6'), 'kept')
+  assert.equal(c('sonnet-5-6[1m]', 'sonnet-5-6', 'bedrock'), 'kept')
+  assert.ok(takesEffort('claude-sonnet-5-6') && takesEffort('claude-opus-5-6'))
 })
 
 test('dropped tokens: observed on arrival, summed across hops, and cleared for the family that ran', () => {

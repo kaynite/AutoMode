@@ -5,13 +5,13 @@ import { harness, judge, records, says } from './harness.ts'
 
 describe('V4: activation and modes', () => {
   test('inactive session (plain Sonnet): no judge, no context, no rewrite, no records', async ($, on) => {
-    const h = harness(on, { model: 'claude-sonnet-5-5' })
+    const h = harness(on, { model: 'claude-sonnet-5-6' })
     const out = await h.submit($, 'add retries to the uploader')
     await h.step($)
     await h.complete($)
     expect(h.judged.length).toBe(0)
     expect(out.context.length).toBe(0)
-    expect(h.steps[0].model).toBe('claude-sonnet-5-5')
+    expect(h.steps[0].model).toBe('claude-sonnet-5-6')
     expect(records(h.writes).length).toBe(0)
   })
 
@@ -21,15 +21,15 @@ describe('V4: activation and modes', () => {
     expect(out.context.length).toBe(0)
     expect(h.judged.length).toBe(0) // the judge runs after the turn, off the critical path
     await h.step($)
-    expect(h.steps[0].model).toBe('claude-sonnet-5-5')
+    expect(h.steps[0].model).toBe('claude-sonnet-5-6')
     expect(h.steps[0].effort).toBe('medium')
     expect(h.registered.length).toBe(0) // no tools in shadow: tool definitions would change the request
     await h.complete($)
     expect(h.judged.length).toBe(1)
     const r = records(h.writes)
-    expect(r.find((x) => x.kind === 'decision')).toMatchObject({ kind: 'decision', mode: 'shadow', applied: false, effective: { tier: 'T3' }, actual: { model: 'claude-sonnet-5-5' } })
+    expect(r.find((x) => x.kind === 'decision')).toMatchObject({ kind: 'decision', mode: 'shadow', applied: false, effective: { tier: 'T3' }, actual: { model: 'claude-sonnet-5-6' } })
     // The request is recorded as the app sent it: shadow never rewrites.
-    expect(r.find((x) => x.kind === 'request')).toMatchObject({ app: { model: 'claude-sonnet-5-5', effort: 'medium' }, sent: { model: 'claude-sonnet-5-5', effort: 'medium' }, effortApplied: false })
+    expect(r.find((x) => x.kind === 'request')).toMatchObject({ app: { model: 'claude-sonnet-5-6', effort: 'medium' }, sent: { model: 'claude-sonnet-5-6', effort: 'medium' }, effortApplied: false })
   })
 
   test('kill switch AUTOMODE_ROUTER=off: nothing runs even with mode auto', async ($, on) => {
@@ -48,15 +48,15 @@ describe('V4 legacy: a warm return', () => {
     h.setPrefix(10_000)
     await h.submit($, 'design the cache layer for the decision records')
     await h.step($)
-    await h.complete($, 'claude-opus-5-5')
+    await h.complete($, 'claude-opus-5-6')
     await h.submit($, 'add a --verbose flag to the usage command')
-    await h.step($, 'claude-opus-5-5', undefined, { turnId: 't2' })
+    await h.step($, 'claude-opus-5-6', undefined, { turnId: 't2' })
     h.setPrefix(100_000)
-    await h.step($, 'claude-sonnet-5-5', undefined, { turnId: 't2', index: 1 })
-    await h.complete($, 'claude-sonnet-5-5', undefined, 'done', { turnId: 't2' })
+    await h.step($, 'claude-sonnet-5-6', undefined, { turnId: 't2', index: 1 })
+    await h.complete($, 'claude-sonnet-5-6', undefined, 'done', { turnId: 't2' })
     await h.submit($, 'design the eviction policy for the record store')
-    await h.step($, 'claude-sonnet-5-5', undefined, { turnId: 't3' })
-    await h.complete($, 'claude-sonnet-5-5', undefined, 'done', { turnId: 't3' })
+    await h.step($, 'claude-sonnet-5-6', undefined, { turnId: 't3' })
+    await h.complete($, 'claude-sonnet-5-6', undefined, 'done', { turnId: 't3' })
     const last = records(h.writes).filter((x) => x.kind === 'decision' && x.point === 'prompt').at(-1)
     expect(last.effective.check.economics.writePenaltyUsd).toBeGreaterThan(0.5) // 90k written on Opus, not read
   })
@@ -76,12 +76,12 @@ describe('V4 auto: model and effort routing', () => {
     const h = harness(on, { policy: 'legacy', judge: judge({ tier: 'T3', complexity: 'complex', effort: 'high' }) })
     await h.submit($, 'design how routing decisions reach Langfuse across services')
     await h.step($)
-    expect(h.steps[0].model).toBe('claude-opus-5-5')
-    await h.complete($, 'claude-opus-5-5')
+    expect(h.steps[0].model).toBe('claude-opus-5-6')
+    await h.complete($, 'claude-opus-5-6')
     await h.submit($, 'go ahead')
     expect(h.judged.length).toBe(1)
-    await h.step($, 'claude-opus-5-5')
-    expect(h.steps[1].model).toBe('claude-opus-5-5')
+    await h.step($, 'claude-opus-5-6')
+    expect(h.steps[1].model).toBe('claude-opus-5-6')
   })
 
   test('a user override wins and is recorded as the owner', async ($, on) => {
@@ -92,7 +92,7 @@ describe('V4 auto: model and effort routing', () => {
     const out = await h.submit($, 'am:opus review this again')
     expect(out.context[0]).toContain('user-override')
     await h.step($)
-    expect(h.steps[1].model).toBe('claude-opus-5-5')
+    expect(h.steps[1].model).toBe('claude-opus-5-6')
   })
 
   test('judge failure: a conservative route and required checks, and the prompt is never blocked', async ($, on) => {
@@ -100,7 +100,7 @@ describe('V4 auto: model and effort routing', () => {
     const out = await h.submit($, 'add retries to the uploader')
     expect(out.context.join('\n')).toContain('run the relevant tests or build')
     await h.step($)
-    expect(h.steps[0]).toMatchObject({ model: 'claude-sonnet-5-5', effort: 'high' })
+    expect(h.steps[0]).toMatchObject({ model: 'claude-sonnet-5-6', effort: 'high' })
     await h.complete($)
     const d = records(h.writes).find((x) => x.kind === 'decision')
     expect(d.method).toBe('fallback')
@@ -121,7 +121,7 @@ describe('V4 auto: model and effort routing', () => {
     const out = await h.submit($, 'add a token counter to the usage report')
     expect(out.context.join('\n')).not.toContain('automode:reviewer')
     await h.step($)
-    expect(h.steps[0].model).toBe('claude-sonnet-5-5')
+    expect(h.steps[0].model).toBe('claude-sonnet-5-6')
   })
 
   test('effort changes wait for a low-penalty point on Vertex', async ($, on) => {
@@ -225,12 +225,12 @@ describe('V4 auto: effort engine (effortless integration)', () => {
   test('effort is sent even when the app names none, on Haiku too', async ($, on) => {
     const h = harness(on, { judge: judge({ tier: 'T0', complexity: 'trivial', effort: 'low' }), effortJudge: says('haiku', 'medium') })
     await h.submit($, 'where is the output folder written?')
-    await h.step($, 'claude-sonnet-5-5', undefined, { effort: undefined })
+    await h.step($, 'claude-sonnet-5-6', undefined, { effort: undefined })
     expect(h.steps[0].model).toBe('claude-haiku-5-5')
     expect(h.steps[0].effort).toBe('medium')
     await h.complete($, 'claude-haiku-5-5')
     const req = records(h.writes).find((r) => r.kind === 'request')
-    expect(req).toMatchObject({ app: { model: 'claude-sonnet-5-5', effort: null }, sent: { model: 'claude-haiku-5-5', effort: 'medium' }, effortApplied: true, owner: 'judge' })
+    expect(req).toMatchObject({ app: { model: 'claude-sonnet-5-6', effort: null }, sent: { model: 'claude-haiku-5-5', effort: 'medium' }, effortApplied: true, owner: 'judge' })
     expect(req.usd.basis).toBe('measured')
   })
 
@@ -241,11 +241,11 @@ describe('V4 auto: effort engine (effortless integration)', () => {
     const efforts: unknown[] = []
     for (const text of ['add a flag to the setup command', 'the cleanup test fails only in CI, find out why', 'now rename the flag to --dry-run']) {
       await h.submit($, text)
-      await h.step($, 'claude-sonnet-5-5', undefined, { turnId: `t${efforts.length}` })
+      await h.step($, 'claude-sonnet-5-6', undefined, { turnId: `t${efforts.length}` })
       efforts.push(h.steps[h.steps.length - 1].effort)
       await h.complete($)
     }
-    expect(h.steps.every((s) => s.model === 'claude-sonnet-5-5')).toBe(true)
+    expect(h.steps.every((s) => s.model === 'claude-sonnet-5-6')).toBe(true)
     expect(efforts).toEqual(['medium', 'high', 'medium'])
   })
 
@@ -253,7 +253,7 @@ describe('V4 auto: effort engine (effortless integration)', () => {
     const h = harness(on, { policy: 'legacy', judge: judge({ tier: 'T2', complexity: 'complex', effort: 'medium' }) }) // pins the legacy optimizer's xhigh
     await h.submit($, 'the integration test deadlocks under load; find and fix the cause')
     await h.step($)
-    expect(h.steps[0]).toMatchObject({ model: 'claude-sonnet-5-5', effort: 'xhigh' })
+    expect(h.steps[0]).toMatchObject({ model: 'claude-sonnet-5-6', effort: 'xhigh' })
     await h.complete($)
     const dec = records(h.writes).find((r) => r.kind === 'decision')
     expect(dec.optimizer.best).toBe('sonnet/xhigh')
@@ -264,9 +264,9 @@ describe('V4 auto: effort engine (effortless integration)', () => {
   test('outcome records count the turn requests', async ($, on) => {
     const h = harness(on, {})
     await h.submit($, 'add retries to the uploader')
-    await h.step($, 'claude-sonnet-5-5', undefined, { index: 0 })
-    await h.step($, 'claude-sonnet-5-5', undefined, { index: 1 })
-    await h.step($, 'claude-sonnet-5-5', undefined, { index: 2 })
+    await h.step($, 'claude-sonnet-5-6', undefined, { index: 0 })
+    await h.step($, 'claude-sonnet-5-6', undefined, { index: 1 })
+    await h.step($, 'claude-sonnet-5-6', undefined, { index: 2 })
     await h.complete($)
     const r = records(h.writes)
     expect(r.filter((x) => x.kind === 'request').length).toBe(3)
@@ -279,7 +279,7 @@ describe('V4 auto: effort engine (effortless integration)', () => {
     await h.step($)
     await h.complete($)
     await h.submit($, "that's wrong, the flag is ignored")
-    await h.step($, 'claude-sonnet-5-5', undefined, { turnId: 't2' })
+    await h.step($, 'claude-sonnet-5-6', undefined, { turnId: 't2' })
     expect(h.steps[1].effort).toBe('high')
     await h.complete($)
     const dec = records(h.writes).filter((r) => r.kind === 'decision')[1]
@@ -293,10 +293,10 @@ describe('V4 auto: effort engine (effortless integration)', () => {
     await h.step($)
     expect(h.steps[0].effort).toBe('high')
     await $.prompt.submit({ text: 'also print the path it removes', wait: false, turnId: 't1', origin: { kind: 'composer' } })
-    await h.step($, 'claude-sonnet-5-5', undefined, { index: 1 })
+    await h.step($, 'claude-sonnet-5-6', undefined, { index: 1 })
     expect(h.steps[1].effort).toBe('high')
     await h.complete($)
-    await h.step($, 'claude-sonnet-5-5', undefined, { turnId: 't2' })
+    await h.step($, 'claude-sonnet-5-6', undefined, { turnId: 't2' })
     expect(h.steps[2].effort).toBe('medium')
   })
 
@@ -340,13 +340,13 @@ describe('V4 auto: effort engine (effortless integration)', () => {
     await $.tool.call({ tool: 'Edit', file_path: 'parser.go', old_string: 'a', new_string: 'b' })
     const second = await $.tool.call({ tool: 'Bash', command: 'go test ./...' })
     expect(JSON.stringify(second)).toContain('automode:architect')
-    await h.step($, 'claude-sonnet-5-5', undefined, { index: 1 })
-    expect(h.steps[1].model).toBe('claude-sonnet-5-5')
+    await h.step($, 'claude-sonnet-5-6', undefined, { index: 1 })
+    expect(h.steps[1].model).toBe('claude-sonnet-5-6')
     await $.tool.call({ tool: 'Edit', file_path: 'parser.go', old_string: 'b', new_string: 'c' })
     const third = await $.tool.call({ tool: 'Bash', command: 'go test ./...' })
     expect(JSON.stringify(third)).toContain('escalated to T3')
-    await h.step($, 'claude-sonnet-5-5', undefined, { index: 2 })
-    expect(h.steps[2].model).toBe('claude-opus-5-5')
+    await h.step($, 'claude-sonnet-5-6', undefined, { index: 2 })
+    expect(h.steps[2].model).toBe('claude-opus-5-6')
   })
 })
 
@@ -392,7 +392,7 @@ describe('V4 auto: user-tier signals', () => {
     await h.submit($, 'now implement the first package') // the file still says plan: the status says plan too
     expect(h.statuses[h.statuses.length - 1]).toContain('· plan')
     h.writes[file('sig-stale')] = JSON.stringify({ seq: 2, permissionMode: 'auto', compactions: [] })
-    await h.step($, 'claude-sonnet-5-5', undefined, { turnId: 't2' })
+    await h.step($, 'claude-sonnet-5-6', undefined, { turnId: 't2' })
     expect(planRecords(h.writes).map((x) => x.on)).toEqual([true, false])
     expect(h.statuses[h.statuses.length - 1]).not.toContain('· plan')
   })
@@ -435,7 +435,7 @@ describe('V4 auto: user-tier signals', () => {
     await h.complete($) // the route is now running: S.current is set
     await h.submit($, 'plan how to restructure the uploader into two packages')
     h.writes[file('sig-late')] = JSON.stringify({ seq: 1, permissionMode: 'plan', compactions: [] })
-    await h.step($, 'claude-sonnet-5-5', undefined, { turnId: 't2' })
+    await h.step($, 'claude-sonnet-5-6', undefined, { turnId: 't2' })
     expect(planRecords(h.writes).map((x) => x.on)).toEqual([true])
     expect(records(h.writes).some((x) => x.kind === 'decision' && x.point === 'trigger' && x.trigger?.event === 'plan-enter')).toBe(true)
   })
@@ -443,10 +443,10 @@ describe('V4 auto: user-tier signals', () => {
   test('a compaction signal counts once with the message-count signal, and tells the user once', async ($, on) => {
     const h = harness(on, setup('sig-compact'))
     await h.submit($, 'add retries to the uploader')
-    await h.step($, 'claude-sonnet-5-5', undefined, { messageCount: 20 })
+    await h.step($, 'claude-sonnet-5-6', undefined, { messageCount: 20 })
     h.writes[file('sig-compact')] = JSON.stringify({ seq: 1, permissionMode: 'default', compactions: [{ at: 5, via: 'PostCompact:manual' }] })
     await h.submit($, 'continue')
-    await h.step($, 'claude-sonnet-5-5', undefined, { messageCount: 4 })
+    await h.step($, 'claude-sonnet-5-6', undefined, { messageCount: 4 })
     expect(compactions(h.writes).length).toBe(1)
     expect(compactions(h.writes)[0].via).toContain('PostCompact:manual')
     expect(h.toasts.filter((t) => t.includes('user plugin')).length).toBe(1)
@@ -477,12 +477,12 @@ describe('V4 auto: user-tier signals', () => {
   test('a compaction the message-count signal already counted is not counted again when the hook entry arrives later', async ($, on) => {
     const h = harness(on, setup('sig-dup'))
     await h.submit($, 'add retries to the uploader')
-    await h.step($, 'claude-sonnet-5-5', undefined, { messageCount: 20 })
-    await h.step($, 'claude-sonnet-5-5', undefined, { messageCount: 4, index: 1 }) // the count dropped: compaction noted
-    await h.step($, 'claude-sonnet-5-5', undefined, { messageCount: 5, index: 2 }) // the next request consumes the flag
+    await h.step($, 'claude-sonnet-5-6', undefined, { messageCount: 20 })
+    await h.step($, 'claude-sonnet-5-6', undefined, { messageCount: 4, index: 1 }) // the count dropped: compaction noted
+    await h.step($, 'claude-sonnet-5-6', undefined, { messageCount: 5, index: 2 }) // the next request consumes the flag
     h.writes[file('sig-dup')] = JSON.stringify({ seq: 1, permissionMode: 'default', compactions: [{ at: 1_000_000, via: 'PostCompact:auto' }] })
     await h.submit($, 'continue')
-    await h.step($, 'claude-sonnet-5-5', undefined, { turnId: 't2' })
+    await h.step($, 'claude-sonnet-5-6', undefined, { turnId: 't2' })
     expect(compactions(h.writes).length).toBe(1)
   })
 
@@ -493,7 +493,7 @@ describe('V4 auto: user-tier signals', () => {
     await h.complete($)
     await h.submit($, 'am:haiku plan how to restructure the uploader')
     h.writes[file('sig-ovr')] = JSON.stringify({ seq: 1, permissionMode: 'plan', compactions: [] })
-    await h.step($, 'claude-sonnet-5-5', undefined, { turnId: 't2' })
+    await h.step($, 'claude-sonnet-5-6', undefined, { turnId: 't2' })
     expect(h.steps[1].model).toBe('claude-haiku-5-5')
     expect(records(h.writes).some((x) => x.kind === 'decision' && x.trigger?.event === 'plan-enter')).toBe(false)
   })
@@ -506,7 +506,7 @@ describe('V4 auto: user-tier signals', () => {
     await h.complete($)
     h.writes[file('sig-restart')] = JSON.stringify({ seq: 1, permissionMode: 'auto', compactions: [] }) // pruned and rewritten
     await h.submit($, 'now implement the first package')
-    await h.step($, 'claude-sonnet-5-5', undefined, { turnId: 't2' })
+    await h.step($, 'claude-sonnet-5-6', undefined, { turnId: 't2' })
     expect(planRecords(h.writes).map((x) => x.on)).toEqual([true, false])
   })
 
@@ -518,7 +518,7 @@ describe('V4 auto: user-tier signals', () => {
     await h.complete($)
     h.writes[file('sig-quiet')] = JSON.stringify({ seq: 2, permissionMode: 'auto', compactions: [] })
     await h.submit($, 'now implement the first package')
-    await h.step($, 'claude-sonnet-5-5', undefined, { turnId: 't2' })
+    await h.step($, 'claude-sonnet-5-6', undefined, { turnId: 't2' })
     expect(planRecords(h.writes).map((x) => x.on)).toEqual([true, false])
     expect(records(h.writes).some((x) => x.kind === 'decision' && x.trigger?.event === 'plan-exit')).toBe(false)
   })
@@ -542,14 +542,14 @@ describe('V4 auto: user-tier signals', () => {
   })
   ignored('AUTOMODE_SIGNALS=off', { env: { AUTOMODE_SIGNALS: 'off' } })
   ignored('shadow mode', { mode: 'shadow' })
-  ignored('plain Sonnet', { model: 'claude-sonnet-5-5' })
+  ignored('plain Sonnet', { model: 'claude-sonnet-5-6' })
 })
 
 // Claude Code 2.1.311 removes the [1m] suffix before a mod sees the model, so a model ID cannot turn AutoMode on.
 // activation 'always' (the shipped default) starts AutoMode with the session, on whatever model the session runs.
 describe('V4: activation always (the shipped default)', () => {
   test('a plain Sonnet session is routed: the judge runs and the decision is recorded', async ($, on) => {
-    const h = harness(on, { model: 'claude-sonnet-5-5', policy: 'auto', mode: 'auto', config: { activation: 'always' }, judge: judge({ tier: 'T0', complexity: 'trivial', effort: 'low' }) })
+    const h = harness(on, { model: 'claude-sonnet-5-6', policy: 'auto', mode: 'auto', config: { activation: 'always' }, judge: judge({ tier: 'T0', complexity: 'trivial', effort: 'low' }) })
     await h.submit($, 'where is the output folder written?')
     await h.step($)
     await h.complete($)
@@ -558,13 +558,13 @@ describe('V4: activation always (the shipped default)', () => {
   })
 
   test('a session on any other model is routed too', async ($, on) => {
-    const h = harness(on, { model: 'claude-opus-5-5', policy: 'auto', mode: 'auto', config: { activation: 'always' }, judge: judge({ tier: 'T0', complexity: 'trivial', effort: 'low' }) })
+    const h = harness(on, { model: 'claude-opus-5-6', policy: 'auto', mode: 'auto', config: { activation: 'always' }, judge: judge({ tier: 'T0', complexity: 'trivial', effort: 'low' }) })
     await h.submit($, 'where is the output folder written?')
     expect(h.judged.length).toBe(1)
   })
 
   test('picker activation keeps the old rule: a plain Sonnet session stays untouched', async ($, on) => {
-    const h = harness(on, { model: 'claude-sonnet-5-5', policy: 'auto', mode: 'auto', config: { activation: 'picker' }, judge: judge({ tier: 'T0', complexity: 'trivial', effort: 'low' }) })
+    const h = harness(on, { model: 'claude-sonnet-5-6', policy: 'auto', mode: 'auto', config: { activation: 'picker' }, judge: judge({ tier: 'T0', complexity: 'trivial', effort: 'low' }) })
     const out = await h.submit($, 'add retries to the uploader')
     await h.step($)
     expect(h.judged.length).toBe(0)
@@ -573,19 +573,19 @@ describe('V4: activation always (the shipped default)', () => {
   })
 
   test('picker activation still turns on for the AutoMode model ID', async ($, on) => {
-    const h = harness(on, { model: 'claude-sonnet-5-5[1m]', policy: 'auto', mode: 'auto', config: { activation: 'picker' }, judge: judge({ tier: 'T0', complexity: 'trivial', effort: 'low' }) })
+    const h = harness(on, { model: 'claude-sonnet-5-6[1m]', policy: 'auto', mode: 'auto', config: { activation: 'picker' }, judge: judge({ tier: 'T0', complexity: 'trivial', effort: 'low' }) })
     await h.submit($, 'where is the output folder written?')
     expect(h.judged.length).toBe(1)
   })
 
   test('the kill switch and mode off still stop it, whatever the activation', async ($, on) => {
-    const killed = harness(on, { model: 'claude-sonnet-5-5', mode: 'auto', config: { activation: 'always' }, env: { AUTOMODE_ROUTER: 'off' } })
+    const killed = harness(on, { model: 'claude-sonnet-5-6', mode: 'auto', config: { activation: 'always' }, env: { AUTOMODE_ROUTER: 'off' } })
     await killed.submit($, 'add retries')
     expect(killed.judged.length).toBe(0)
   })
 
   test('mode off in config stops it with activation always', async ($, on) => {
-    const h = harness(on, { model: 'claude-sonnet-5-5', mode: 'off', config: { activation: 'always' } })
+    const h = harness(on, { model: 'claude-sonnet-5-6', mode: 'off', config: { activation: 'always' } })
     const out = await h.submit($, 'add retries')
     expect(h.judged.length).toBe(0)
     expect(out.context.length).toBe(0)
@@ -664,24 +664,24 @@ describe('V4: subagents take the task risk', () => {
   test('critical work: a general-purpose agent keeps the Opus parent unless it only reads', async ($, on) => {
     const h = harness(on, { policy: 'legacy', judge: risky })
     await h.submit($, 'rotate the signing keys for session tokens')
-    await $.agent.spawn({ subagentType: 'general-purpose', prompt: 'fix the token check', description: 'x', parentModel: 'claude-opus-5-5' })
+    await $.agent.spawn({ subagentType: 'general-purpose', prompt: 'fix the token check', description: 'x', parentModel: 'claude-opus-5-6' })
     expect(h.spawned.at(-1)?.model).toBe('opus')
-    await $.agent.spawn({ subagentType: 'general-purpose', prompt: 'map the call sites', description: 'x', parentModel: 'claude-opus-5-5' })
+    await $.agent.spawn({ subagentType: 'general-purpose', prompt: 'map the call sites', description: 'x', parentModel: 'claude-opus-5-6' })
     expect(h.spawned.at(-1)?.model).toBe('sonnet')
   })
 
   test('policy auto: a failed helper judge falls back to the policy effort, not to medium', async ($, on) => {
     const h = harness(on, { policy: 'auto', judge: risky, effortJudge: (p: string) => (p.includes('fix the token check') ? null : says('sonnet', 'high')(p)) })
     await h.submit($, 'rotate the signing keys for session tokens')
-    const res = await $.agent.spawn({ subagentType: 'general-purpose', prompt: 'fix the token check', description: 'x', parentModel: 'claude-opus-5-5' })
-    await h.step($, 'claude-opus-5-5', res.agentId, { turnId: 'a1' })
+    const res = await $.agent.spawn({ subagentType: 'general-purpose', prompt: 'fix the token check', description: 'x', parentModel: 'claude-opus-5-6' })
+    await h.step($, 'claude-opus-5-6', res.agentId, { turnId: 'a1' })
     expect(h.steps.at(-1)?.effort).toBe('high')
   })
 
   test('a diagnoser spawn on risky work runs on Sonnet and keeps its read-only guard', async ($, on) => {
     const h = harness(on, { policy: 'legacy', judge: risky })
     await h.submit($, 'rotate the signing keys for session tokens')
-    const res = await $.agent.spawn({ subagentType: 'automode:diagnoser', prompt: 'why did it fail', description: 'x', parentModel: 'claude-opus-5-5' })
+    const res = await $.agent.spawn({ subagentType: 'automode:diagnoser', prompt: 'why did it fail', description: 'x', parentModel: 'claude-opus-5-6' })
     expect(h.spawned.at(-1)?.model).toBe('sonnet')
     const denied = await $.tool.call({ tool: 'Write', file_path: 'a.go', content: 'x', agentId: res.agentId } as never)
     expect(String((denied as any).deny ?? '').includes('read-only')).toBe(true)

@@ -7,7 +7,7 @@ import { Select } from './select';
 // warm requests on the starting model, then a switch to a cheaper one. The new model writes the whole chat into its
 // cache first, so the saving dips; each cheaper request then pays some of it back. Token counts are an example; the
 // prices and the cache rules are the real ones.
-const MODELS = { opus: 'claude-opus-5-5', sonnet: 'claude-sonnet-5-5', haiku: 'claude-haiku-5-5' } as const;
+const MODELS = { opus: 'claude-opus-5-6', sonnet: 'claude-sonnet-5-6', haiku: 'claude-haiku-5-5' } as const;
 const NAME = { opus: 'Opus', sonnet: 'Sonnet', haiku: 'Haiku' } as const;
 type Fam = keyof typeof MODELS;
 const CHEAPER: Record<Fam, Fam[]> = { opus: ['sonnet', 'haiku'], sonnet: ['haiku'], haiku: [] };

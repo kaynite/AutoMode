@@ -5,7 +5,7 @@ import { mock } from 'claude-code/testing'
 import { __reset, projectKey } from '../hooks/v4.ts'
 import { __resetGuardian } from '../hooks/guardian.ts'
 
-export const HM = 'claude-sonnet-5-5[1m]'
+export const HM = 'claude-sonnet-5-6[1m]'
 export const usage = (model: string, prompt = 30000) => ({ input_tokens: 500, output_tokens: 300, cache_read_input_tokens: prompt - 500, cache_creation_input_tokens: 0, model })
 export const judge = (o: Record<string, unknown> = {}) => JSON.stringify({ tier: 'T1', complexity: 'standard', risk: 'none', riskWhy: '', strategy: 'direct', newTask: true, effort: 'medium', confidence: 0.9, why: 'feature', ...o })
 
@@ -150,12 +150,12 @@ export function harness(on: any, setup: Setup) {
     setSession: (id: string, model?: string) => { sessionId = id; if (model) sessionModel = model; __reset(); __resetGuardian() },
     start: async ($: any, surface: string | null = null) => $.session.start({ cwd: '/repo', surface, isInteractive: true }),
     submit: async ($: any, text: string, over: Record<string, unknown> = {}) => (await $.prompt.submit({ text, wait: false, origin: { kind: 'composer' }, ...over })) as { context: string[] },
-    step: async ($: any, model = 'claude-sonnet-5-5', agentId?: string, over: Record<string, unknown> = {}) => {
+    step: async ($: any, model = 'claude-sonnet-5-6', agentId?: string, over: Record<string, unknown> = {}) => {
       const s = $.turn.step({ turnId: 't1', index: 0, model, effort: 'medium', messageCount: 3, ...(agentId ? { agentId } : {}), ...over })
       for await (const _ of s) { /* drain */ }
       return s.result
     },
-    complete: async ($: any, model = 'claude-sonnet-5-5', agentId?: string, answer = 'done', over: Record<string, unknown> = {}) =>
+    complete: async ($: any, model = 'claude-sonnet-5-6', agentId?: string, answer = 'done', over: Record<string, unknown> = {}) =>
       $.turn.complete({ answer, durationMs: 10, isAborted: false, turnId: 't1', reason: 'answer', usage: usage(model), ...(agentId ? { agentId } : {}), ...over }),
   }
 }

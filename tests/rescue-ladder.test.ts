@@ -8,7 +8,7 @@ const sonnetAt = (effort: string, config: Record<string, unknown> = {}) => ({ po
 const of = (w: Record<string, string>, kind: string) => records(w).filter((x) => x.kind === kind)
 const edit = (path = 'parser.go') => ({ tool: 'Edit', file_path: path, old_string: 'a', new_string: 'b' })
 const fail = async ($: any) => { await $.tool.call(edit()); return $.tool.call({ tool: 'Bash', command: 'go test ./...' }) }
-const architect = async ($: any) => $.agent.spawn({ subagentType: 'automode:architect', prompt: 'consult', description: 'consult', parentModel: 'claude-sonnet-5-5', fork: false, background: false, tool_use_id: 'a1' } as never)
+const architect = async ($: any) => $.agent.spawn({ subagentType: 'automode:architect', prompt: 'consult', description: 'consult', parentModel: 'claude-sonnet-5-6', fork: false, background: false, tool_use_id: 'a1' } as never)
 
 describe('Rescue records', () => {
   test('an escalation carries the cache state, and a consult run its real duration and cost', async ($, on) => {
@@ -23,8 +23,8 @@ describe('Rescue records', () => {
     expect(esc[1].cache).toMatchObject({ prefixTokens: 30000, warm: true })
     const res: any = await architect($)
     await h.clock.advance(90_000)
-    await h.step($, 'claude-opus-5-5', res.agentId)
-    await h.complete($, 'claude-opus-5-5', res.agentId, 'Cause: the alias is dropped in src/parse.go.\nPlan: fix src/parse.go, then run go test.')
+    await h.step($, 'claude-opus-5-6', res.agentId)
+    await h.complete($, 'claude-opus-5-6', res.agentId, 'Cause: the alias is dropped in src/parse.go.\nPlan: fix src/parse.go, then run go test.')
     const run = of(h.writes, 'consult-run')[0]
     expect(run).toMatchObject({ agentId: res.agentId, durationMs: 90_000, planFiles: 1, aborted: false })
     expect(run.usd).toBeGreaterThan(0)
@@ -44,8 +44,8 @@ describe('Effort first on strong evidence', () => {
     const first = await $.tool.call({ tool: 'Bash', command: 'go test ./...' })
     expect(JSON.stringify(first)).toContain('escalated to T2 (sonnet xhigh)')
     expect(JSON.stringify(first)).toContain('Effort rises first')
-    await h.step($, 'claude-sonnet-5-5', undefined, { index: 1 })
-    expect(h.steps.at(-1)).toMatchObject({ model: 'claude-sonnet-5-5', effort: 'xhigh' })
+    await h.step($, 'claude-sonnet-5-6', undefined, { index: 1 })
+    expect(h.steps.at(-1)).toMatchObject({ model: 'claude-sonnet-5-6', effort: 'xhigh' })
     const second = await fail($)
     expect(JSON.stringify(second)).toContain('automode:architect')
     const third = await fail($)
@@ -89,7 +89,7 @@ describe('Effort first on strong evidence', () => {
     const h = harness(on, { ...sonnetAt('high', { strongStep: 'effort-first' }), bash: () => ({ result: 'ok', isError: false, text: '' }) })
     await h.submit($, 'fix the parser')
     await h.step($)
-    const review = async () => { const r: any = await $.agent.spawn({ subagentType: 'automode:reviewer', prompt: 'review', description: 'review', parentModel: 'claude-sonnet-5-5', fork: false, background: false, tool_use_id: 'z' } as never); await h.complete($, 'claude-opus-5-5', r.agentId, 'Verdict: changes_required\nblocker a.go:1') }
+    const review = async () => { const r: any = await $.agent.spawn({ subagentType: 'automode:reviewer', prompt: 'review', description: 'review', parentModel: 'claude-sonnet-5-6', fork: false, background: false, tool_use_id: 'z' } as never); await h.complete($, 'claude-opus-5-6', r.agentId, 'Verdict: changes_required\nblocker a.go:1') }
     await review()
     await review()
     expect(of(h.writes, 'escalation').map((x) => x.action)).toEqual(['raise', 'consult-opus'])
@@ -148,9 +148,9 @@ describe('Consult outcomes', () => {
     const out = await fail($)
     expect(JSON.stringify(out)).toContain('automode:architect')
     const res: any = await architect($)
-    await h.complete($, 'claude-opus-5-5', res.agentId, 'Cause: the alias is dropped in parser.go.\nPlan: fix parser.go.')
+    await h.complete($, 'claude-opus-5-6', res.agentId, 'Cause: the alias is dropped in parser.go.\nPlan: fix parser.go.')
   }
-  const review = async ($: any, h: any, answer: string) => { const r: any = await $.agent.spawn({ subagentType: 'automode:reviewer', prompt: 'review', description: 'review', parentModel: 'claude-sonnet-5-5', fork: false, background: false, tool_use_id: 'r' } as never); await h.complete($, 'claude-opus-5-5', r.agentId, answer) }
+  const review = async ($: any, h: any, answer: string) => { const r: any = await $.agent.spawn({ subagentType: 'automode:reviewer', prompt: 'review', description: 'review', parentModel: 'claude-sonnet-5-6', fork: false, background: false, tool_use_id: 'r' } as never); await h.complete($, 'claude-opus-5-6', r.agentId, answer) }
 
   test('a pass and then an approval: verified_resolved, and the plan was followed', async ($, on) => {
     const { s, h: make } = setup()
@@ -179,8 +179,8 @@ describe('Consult outcomes', () => {
     await fail($)
     await h.complete($)
     await h.submit($, 'now add a --verbose flag to the CLI', { origin: { kind: 'composer' } })
-    await h.step($, 'claude-sonnet-5-5', undefined, { turnId: 't2' })
-    await h.complete($, 'claude-sonnet-5-5', undefined, 'done', { turnId: 't2' })
+    await h.step($, 'claude-sonnet-5-6', undefined, { turnId: 't2' })
+    await h.complete($, 'claude-sonnet-5-6', undefined, 'done', { turnId: 't2' })
     expect(of(h.writes, 'consult-outcome').map((x) => x.outcome)).toEqual(['unverified'])
   })
 
@@ -210,7 +210,7 @@ describe('Consult packet', () => {
     await h.submit($, 'fix the failing parser test')
     await h.step($)
     await h.complete($)
-    if (later) { await h.submit($, later); await h.step($, 'claude-sonnet-5-5', undefined, { turnId: 't2' }) }
+    if (later) { await h.submit($, later); await h.step($, 'claude-sonnet-5-6', undefined, { turnId: 't2' }) }
     await $.tool.call({ tool: 'Bash', command: 'go test ./...' })
     await fail($)
     return fail($)
@@ -270,7 +270,7 @@ describe('Consult packet', () => {
 })
 
 describe('Fork diagnosis rung', () => {
-  const fork = async ($: any) => $.agent.spawn({ subagentType: 'fork', prompt: 'diagnose', description: 'diagnose', parentModel: 'claude-sonnet-5-5', fork: true, background: false, tool_use_id: 'f1' } as never)
+  const fork = async ($: any) => $.agent.spawn({ subagentType: 'fork', prompt: 'diagnose', description: 'diagnose', parentModel: 'claude-sonnet-5-6', fork: true, background: false, tool_use_id: 'f1' } as never)
 
   test('on: effort, then a fork, then the Opus consult, then the model; the fork run is measured', async ($, on) => {
     const h = harness(on, sonnetAt('high', { forkRung: 'on' }))
@@ -282,8 +282,8 @@ describe('Fork diagnosis rung', () => {
     expect(forkNote).toContain('subagent_type \\"fork\\"')
     expect(forkNote).not.toContain('automode:architect')
     const res: any = await fork($)
-    await h.step($, 'claude-sonnet-5-5', res.agentId)
-    await h.complete($, 'claude-sonnet-5-5', res.agentId, 'Cause: the alias drops in parser.go. Plan: fix parser.go.')
+    await h.step($, 'claude-sonnet-5-6', res.agentId)
+    await h.complete($, 'claude-sonnet-5-6', res.agentId, 'Cause: the alias drops in parser.go. Plan: fix parser.go.')
     const run = of(h.writes, 'fork-run')[0]
     expect(run).toMatchObject({ agentId: res.agentId, planFiles: 1, firstCacheRead: 29500 })
     expect(JSON.stringify(await fail($))).toContain('automode:architect')
@@ -498,7 +498,7 @@ describe('v6 strategies', () => {
     h.setPrefix(10_000)
     await climb($, h)
     await h.step($)
-    expect(h.steps.at(-1)).toMatchObject({ model: 'claude-sonnet-5-5', effort: 'high' })
+    expect(h.steps.at(-1)).toMatchObject({ model: 'claude-sonnet-5-6', effort: 'high' })
     expect(of(h.writes, 'model-switch')).toEqual([])
     expect(of(h.writes, 'rescue')).toEqual([])
   })
@@ -623,7 +623,7 @@ describe('v6 strategies', () => {
     await $.tool.call({ tool: 'Bash', command: 'go test ./...' })
     await fail($)
     await fail($)
-    await h.step($, 'claude-sonnet-5-5', undefined, { index: 1 })
+    await h.step($, 'claude-sonnet-5-6', undefined, { index: 1 })
     const ec = of(h.writes, 'effort-cache')
     expect(ec.length).toBeGreaterThan(0)
     expect(ec[0]).toMatchObject({ family: 'sonnet', from: 'medium' })
@@ -649,13 +649,13 @@ describe('a session launched on Opus, the way most people run Claude Code', () =
   test('is no pin: AutoMode routes a quick question to Haiku and a hard task off Opus', async ($, on) => {
     let n = 0
     // The shipped config.json activates AutoMode with the session (activation: always), whatever model it starts on.
-    const h = harness(on, { policy: 'auto', model: 'claude-opus-5-5', config: { activation: 'always', opusStart: 'evidence', strategy: 'v6c' }, judge: () => judge(n++ === 0 ? { tier: 'T0', complexity: 'trivial' } : { tier: 'T3', complexity: 'complex', newTask: true }), effortJudge: perModel({ haiku: ['haiku', 'medium'], sonnet: ['sonnet', 'high'], opus: ['opus', 'high'] }) })
+    const h = harness(on, { policy: 'auto', model: 'claude-opus-5-6', config: { activation: 'always', opusStart: 'evidence', strategy: 'v6c' }, judge: () => judge(n++ === 0 ? { tier: 'T0', complexity: 'trivial' } : { tier: 'T3', complexity: 'complex', newTask: true }), effortJudge: perModel({ haiku: ['haiku', 'medium'], sonnet: ['sonnet', 'high'], opus: ['opus', 'high'] }) })
     await h.submit($, 'where is the code span tokenizer defined?')
-    await h.step($, 'claude-opus-5-5')
+    await h.step($, 'claude-opus-5-6')
     expect(h.steps.at(-1)?.model).toBe('claude-haiku-5-5')
     await h.submit($, 'rework how list tokens are built from the lexer')
-    await h.step($, 'claude-opus-5-5', undefined, { index: 1 })
-    expect(h.steps.at(-1)?.model).toBe('claude-sonnet-5-5')
+    await h.step($, 'claude-opus-5-6', undefined, { index: 1 })
+    expect(h.steps.at(-1)?.model).toBe('claude-sonnet-5-6')
   })
 
 

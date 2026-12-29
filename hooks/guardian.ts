@@ -75,7 +75,7 @@ interface GuardView {
 const freshView = (): GuardView => ({ assess: null, offer: null, paused: null, checkpoint: null, restored: null, continued: false, last: null })
 
 const fresh = (): SessionState => ({
-  loaded: false, cfg: GUARDIAN_DEFAULTS, picker: 'claude-sonnet-5-5[1m]', sessionId: 'unknown', cwd: '', turn: null, lastUsd: null,
+  loaded: false, cfg: GUARDIAN_DEFAULTS, picker: 'claude-sonnet-5-6[1m]', sessionId: 'unknown', cwd: '', turn: null, lastUsd: null,
   contextTokens: 0, lastRequestAt: null, model: '', objective: null, taskStartTokens: 0, baseTokens: 0, closed: false, filesRead: [], checks: [],
   authorizeNext: false, restrictions: [], approvals: [], lastOffer: null, handoff: null, handoffSuccessor: false, pendingChecked: false, records: [],
   recordsPart: 0, recordsBytes: 0, view: freshView(),

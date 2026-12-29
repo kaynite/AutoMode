@@ -3,7 +3,7 @@
 // bottom of each chain.
 import { describe, expect, test } from 'claude-code/testing'
 
-const HM = 'claude-sonnet-5-5[1m]'
+const HM = 'claude-sonnet-5-6[1m]'
 const usage = { input_tokens: 300, output_tokens: 20, cache_read_input_tokens: 0, cache_creation_input_tokens: 0 }
 
 type Setup = {
@@ -50,7 +50,7 @@ function harness(on: any, setup: Setup) {
     submit: async ($: any, text: string, extra: Record<string, unknown> = {}) =>
       (await $.prompt.submit({ text, wait: false, origin: { kind: 'composer' }, ...extra })) as { context: string[] },
     step: async ($: any, opts: { agentId?: string; appEffort?: string } = {}) => {
-      const s = $.turn.step({ turnId: 't1', index: 0, model: 'claude-sonnet-5-5', effort: opts.appEffort ?? 'medium', messageCount: 3, ...(opts.agentId ? { agentId: opts.agentId } : {}) })
+      const s = $.turn.step({ turnId: 't1', index: 0, model: 'claude-sonnet-5-6', effort: opts.appEffort ?? 'medium', messageCount: 3, ...(opts.agentId ? { agentId: opts.agentId } : {}) })
       for await (const _ of s) { /* drain */ }
       await s.result
       return effortSeen

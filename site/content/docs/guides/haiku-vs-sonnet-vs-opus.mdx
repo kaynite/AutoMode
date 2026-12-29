@@ -11,14 +11,14 @@ seoTitle: "Haiku vs Sonnet vs Opus in Claude Code: Which Model When?"
 | Model | Alias | Anthropic's description | Good for |
 | --- | --- | --- | --- |
 | Haiku 5.5 | `haiku` | Fast and efficient, for simple tasks | Questions, lookups, simple subagent work |
-| Sonnet 5.5 | `sonnet` | For daily coding tasks | Features, fixes, refactors, tests |
-| Opus 5.5 | `opus` | For complex reasoning tasks | Architecture, hard debugging, risky changes |
+| Sonnet 5.6 | `sonnet` | For daily coding tasks | Features, fixes, refactors, tests |
+| Opus 5.6 | `opus` | For complex reasoning tasks | Architecture, hard debugging, risky changes |
 
-*Aliases and descriptions from Anthropic's [model configuration docs](https://code.claude.com/docs/en/model-config), read on 2026-11-05. On the Anthropic API, the aliases resolve to the 5.5 models. Other providers may resolve to earlier versions.*
+*Aliases and descriptions from Anthropic's [model configuration docs](https://code.claude.com/docs/en/model-config), read on 2026-12-29. On the Anthropic API, the aliases resolve to Opus 5.6, Sonnet 5.6 and Haiku 5.5; the 5.6 models need Claude Code 2.1.354 or later. Other providers may resolve to earlier versions.*
 
 ## Which model does Claude Code use by default?
 
-On Pro, Max, Team, Enterprise and the Anthropic API, the default is Opus 5.5. That is the strongest choice and the most expensive for routine work. Switch with `/model sonnet`, start with `claude --model sonnet`, or set `model` in your settings.
+On Pro, Max, Team and the Anthropic API, the default is Opus 5.6. On Enterprise, it is Opus 5.5. That is the strongest choice and the most expensive for routine work. Switch with `/model sonnet`, start with `claude --model sonnet`, or set `model` in your settings.
 
 ## What did the models cost on real work?
 

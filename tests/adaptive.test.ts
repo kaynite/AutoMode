@@ -15,7 +15,7 @@ const seeded = (bucket: string) => {
 const file = `/data/learned-${projectKey(undefined)}.json`
 const models = async ($: any, h: any, n: number, extra = '') => {
   const out: string[] = []
-  for (let i = 0; i < n; i++) { await h.submit($, `${extra}add feature number ${i} to the parser and its tests`); await h.step($, 'claude-sonnet-5-5'); out.push(h.steps[h.steps.length - 1].model); await h.complete($) }
+  for (let i = 0; i < n; i++) { await h.submit($, `${extra}add feature number ${i} to the parser and its tests`); await h.step($, 'claude-sonnet-5-6'); out.push(h.steps[h.steps.length - 1].model); await h.complete($) }
   return out
 }
 
@@ -42,7 +42,7 @@ describe('Adaptive routing', () => {
     const h = harness(on, T())
     h.writes[file] = seeded('T3/standard')
     await h.submit($, 'am:sonnet add a feature to the parser and its tests')
-    await h.step($, 'claude-sonnet-5-5')
+    await h.step($, 'claude-sonnet-5-6')
     expect(h.steps[h.steps.length - 1].model).toContain('sonnet')
   })
 

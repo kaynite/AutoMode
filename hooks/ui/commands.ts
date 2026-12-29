@@ -77,7 +77,7 @@ const home = (s: string, h: string | null) => (h && s.startsWith(h) ? `~${s.slic
 // setupText: a checklist with the live answer for each step, and the one next step.
 export function setupText(v: View, f: Facts): string {
   const r = v.router
-  const picker = String(f.config.pickerModel ?? 'claude-sonnet-5-5[1m]')
+  const picker = String(f.config.pickerModel ?? 'claude-sonnet-5-6[1m]')
   const lines = ['AutoMode setup', '', `✓ The mod is loaded (version ${f.version}).`]
   if (!r.enabled) lines.push('✗ The router is off in config.json (router is not "v4"). AutoMode does not route.')
   else if (r.killed) lines.push('✗ AUTOMODE_ROUTER=off is set. Unset it to route.')
@@ -114,7 +114,7 @@ export function settingsText(v: View, f: Facts): string {
     row('route models', yes(r.routeModels), 'config.json: routeModels'),
     row('subagents, every session', yes(r.subagentsEverySession), 'config.json: subagentsEverySession'),
     row('activation', r.activation, 'config.json: activation (always or picker)'),
-    row('picker model', c.pickerModel ?? 'claude-sonnet-5-5[1m]', 'config.json: pickerModel (picker mode only)'),
+    row('picker model', c.pickerModel ?? 'claude-sonnet-5-6[1m]', 'config.json: pickerModel (picker mode only)'),
     row('review policy', c.reviewPolicy ?? 'risk', 'config.json: reviewPolicy'),
     row('default path', c.defaultPath ?? 'direct', 'config.json: defaultPath'),
     row('max concurrency', c.maxConcurrency ?? 1, 'config.json: maxConcurrency'),

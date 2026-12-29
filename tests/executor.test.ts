@@ -26,7 +26,7 @@ describe('Sonnet executor', () => {
     expect(prompts(records(h.writes))[0].shadowRoute).toBeUndefined()
   })
 
-  for (const model of ['claude-opus-5-5', 'claude-sonnet-5-5']) {
+  for (const model of ['claude-opus-5-6', 'claude-sonnet-5-6']) {
     test(`the route does not depend on the start model: ${model} (#47)`, async ($, on) => {
       const h = harness(on, executor({ model, judge: hard, effortJudge: opusNeed }))
       await h.submit($, 'design the cache layer for the decision records')
@@ -97,9 +97,9 @@ describe('Sonnet executor', () => {
     const h = harness(on, executor({ judge: judge({ newTask: false }) }))
     h.setPrefix(200_000)
     await h.submit($, 'am:opus design the cache layer for the decision records')
-    await h.step($, 'claude-opus-5-5')
+    await h.step($, 'claude-opus-5-6')
     await h.submit($, 'now also cover the eviction rules in that design')
-    await h.step($, 'claude-opus-5-5')
+    await h.step($, 'claude-opus-5-6')
     expect(h.steps[0].model).toContain('opus')
     expect(h.steps[1].model).toContain('opus')
   })
@@ -118,14 +118,14 @@ describe('Sonnet executor', () => {
   })
 
   test('a failed judge keeps the running model and moves nothing', async ($, on) => {
-    const h = harness(on, executor({ model: 'claude-opus-5-5', judge: null, effortJudge: null }))
+    const h = harness(on, executor({ model: 'claude-opus-5-6', judge: null, effortJudge: null }))
     await h.submit($, 'design the cache layer for the decision records')
     await h.step($)
     expect(h.steps[0].model).toContain('opus')
   })
 
   test('routeModels false wins over the executor', async ($, on) => {
-    const h = harness(on, { policy: 'auto', model: 'claude-opus-5-5', config: { executor: 'sonnet', activation: 'always', routeModels: false }, judge: hard })
+    const h = harness(on, { policy: 'auto', model: 'claude-opus-5-6', config: { executor: 'sonnet', activation: 'always', routeModels: false }, judge: hard })
     await h.submit($, 'design the cache layer for the decision records')
     await h.step($)
     expect(h.steps[0].model).toContain('opus')

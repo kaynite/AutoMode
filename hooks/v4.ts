@@ -69,7 +69,7 @@ import { EMPTY_RULEBOOK, focusFor, parseRulebook, type Rulebook } from './lib/re
 import { EXTRACT_MAX_TOKENS, EXTRACT_REPLY_TOKENS, EXTRACT_SYSTEM, EXTRACT_TOOL, GATE_TOKENS, extractPrompt, gateNote, gateRead, gateable, outlineOf, parseEvidence, renderEvidence, tokensOf, verifyEvidence, type DelegationMode } from './lib/delegation.ts'
 
 const V4_DEFAULTS = {
-  router: 'classic', mode: 'shadow' as Mode, activation: 'always' as 'always' | 'picker', pickerModel: 'claude-sonnet-5-5[1m]', workflowName: 'automode:run',
+  router: 'classic', mode: 'shadow' as Mode, activation: 'always' as 'always' | 'picker', pickerModel: 'claude-sonnet-5-6[1m]', workflowName: 'automode:run',
   // Automatic workflow entry stays off until a benchmark shows value. am:run always works.
   autoWorkflow: false,
   standardMode: 'discover', reviewPolicy: 'risk', maxConcurrency: 1, judgeModel: 'haiku', judgeVersion: 2, judgeTimeoutMs: 8000,
@@ -293,7 +293,7 @@ async function loadV4($: EngineInterface) {
   S.providerGuard = S.mode === 'auto' && S.provider !== 'anthropic' && !(S.cfg as any).allowUnverifiedProviders
   if (S.providerGuard) S.mode = 'shadow'
   S.penv = penv
-  S.effortShared = effortSharesCache(penv, 'claude-sonnet-5-5') // the session-level value in records; requests use effortSharedFor(model)
+  S.effortShared = effortSharesCache(penv, 'claude-sonnet-5-6') // the session-level value in records; requests use effortSharedFor(model)
   const onPlan = !(await safe($.env.get('ANTHROPIC_API_KEY')))
   const ttlEnv = { CLAUDE_CODE_PROMPT_CACHE_TTL: await safe($.env.get('CLAUDE_CODE_PROMPT_CACHE_TTL')), FORCE_PROMPT_CACHING_5M: await safe($.env.get('FORCE_PROMPT_CACHING_5M')), ENABLE_PROMPT_CACHING_1H: await safe($.env.get('ENABLE_PROMPT_CACHING_1H')) }
   S.ttl = ttlMs(ttlEnv, S.provider, onPlan)
@@ -1416,7 +1416,7 @@ async function reconcileErrors($: EngineInterface, t: number) {
     } else {
       undoFailure(f.key, act.kind)
       // Context recovery: the prompt did not fit. On Haiku that is its limit: Haiku stays out until a compaction makes
-      // the context smaller. Every 5.5 model has the same window, so on Sonnet or Opus the engine's own compaction recovers.
+      // the context smaller. Every 5.5 and 5.6 model has the same window, so on Sonnet or Opus the engine's own compaction recovers.
       if (act.kind === 'context' && familyOf(f.model) === 'haiku') S.haikuOutUntilCompaction = true
       if (S.lastNoResponse?.key === f.key) S.lastNoResponse = null // undone once: a cancel at the turn's end must not undo it again
       if (act.kind === 'effort-unsupported') S.effortUnsupported = true
@@ -2029,7 +2029,7 @@ export async function v4AgentSpawn($: EngineInterface, e: any, next: any) {
   const sr = subagentRoute({ type: e.subagentType, explicitModel: e.model, parentFamily: familyOf(e.parentModel ?? S.current?.model ?? ''), demand: S.lastDemand, risk: S.envelope?.risk.effective, prompt: String(e.prompt ?? '') })
   if (sr && !WORKERS[e.subagentType]) {
     // Policy auto: the subagent's own task is judged for its own model (upstream helpers); the thresholds stay legacy's.
-    const hp = S.policy === 'auto' ? await helperPick($, e, sr.model === 'haiku' ? 'claude-haiku-5-5' : 'claude-sonnet-5-5') : null
+    const hp = S.policy === 'auto' ? await helperPick($, e, sr.model === 'haiku' ? 'claude-haiku-5-5' : 'claude-sonnet-5-6') : null
     const effort = subagentEffort(sr.effort, hp?.effort)
     const res = await next({ ...e, model: sr.model })
     if (res?.agentId) S.agents.set(res.agentId, { type: e.subagentType, effort, routed: true, judged: !!hp })

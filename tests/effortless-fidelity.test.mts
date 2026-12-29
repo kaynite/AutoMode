@@ -23,6 +23,12 @@ const COPIED = ['MODELS', 'EFFORTS', 'cacheSafe', 'JUDGE_SYSTEM', 'parseVerdict'
 // Type-only differences, each named: upstream types `current` as its own Pick (types/index.d.ts), which carries more fields.
 const TYPE_ONLY = { judgeQuestion: [['current: { model: ModelKey; effort: Effort } | null', 'current: Pick | null']] }
 
+// Model differences, each named: upstream stops at 5.5. [ours, theirs], applied to the port before the comparison.
+const NEWER_MODELS: Record<string, string[][]> = {
+  MODELS: [["'Sonnet 5.6', id: 'claude-sonnet-5-6'", "'Sonnet 5.5', id: 'claude-sonnet-5-5'"], ["'Opus 5.6', id: 'claude-opus-5-6'", "'Opus 5.5', id: 'claude-opus-5-5'"]],
+  cacheSafe: [['-5-[56]/', '-5-5/']],
+}
+
 // extract returns one top-level declaration's source text.
 function extract(src, name) {
   const lines = src.split('\n')
@@ -57,7 +63,7 @@ for (const name of COPIED) {
     let b = extract(PORT, name)
     assert.ok(a, `${name} is in upstream`)
     assert.ok(b, `${name} is in the port`)
-    for (const [ours, theirs] of TYPE_ONLY[name] ?? []) b = b.replace(ours, theirs)
+    for (const [ours, theirs] of [...(TYPE_ONLY[name] ?? []), ...(NEWER_MODELS[name] ?? [])]) b = b.replace(ours, theirs)
     assert.equal(code(b), code(a))
   })
 }
@@ -77,6 +83,7 @@ function upstreamCases(m) {
   // [665] cacheSafe
   assert.equal(m.cacheSafe('claude-opus-5-5'), true)
   assert.equal(m.cacheSafe('claude-sonnet-5-5[1m]'), true)
+  if (m.MODELS.some((x: { id: string }) => x.id === 'claude-opus-5-6')) assert.ok(m.cacheSafe('claude-opus-5-6') && m.cacheSafe('claude-sonnet-5-6[1m]')) // the port only
   assert.equal(m.cacheSafe('claude-fable-5-1'), false)
   assert.equal(m.cacheSafe('claude-opus-4-8'), false)
   assert.equal(m.cacheSafe('claude-opus-5'), false)

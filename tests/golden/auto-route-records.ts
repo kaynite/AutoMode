@@ -20,7 +20,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -45,7 +45,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -70,7 +70,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -85,7 +85,7 @@ export const SNAPSHOT: unknown = {
    "method": "judge",
    "effective": {
     "tier": "T3",
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "effort": "medium",
     "owner": "judge",
     "reason": "feature; opus medium eligible",
@@ -98,7 +98,7 @@ export const SNAPSHOT: unknown = {
      "reason": "first route",
      "economics": {
       "current": null,
-      "candidate": "claude-opus-5-5/medium",
+      "candidate": "claude-opus-5-6/medium",
       "prefixTokens": 0,
       "writePenaltyUsd": 0,
       "ttlMs": 3600000,
@@ -348,8 +348,8 @@ export const SNAPSHOT: unknown = {
        },
        "prices": {
         "provider": "anthropic",
-        "source": "platform.claude.com pricing (Opus 5.5, Sonnet 5.5, Haiku 5.5 list prices)",
-        "checkedAt": "2026-10-17",
+        "source": "platform.claude.com pricing (Opus 5.6, Sonnet 5.6, Haiku 5.5 list prices; 5.5 prices are the same)",
+        "checkedAt": "2026-12-29",
         "rates": {
          "opus": {
           "input": 4,
@@ -390,7 +390,7 @@ export const SNAPSHOT: unknown = {
      "provenance": {
       "schema": 1,
       "fingerprint": "FP",
-      "priceBook": "anthropic 2026-10-17",
+      "priceBook": "anthropic 2026-12-29",
       "flags": {
        "executor": false,
        "learning": false,
@@ -466,18 +466,18 @@ export const SNAPSHOT: unknown = {
    "index": 0,
    "taskId": "task-1000000-1",
    "app": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "medium"
    },
    "sent": {
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "effort": "medium"
    },
    "owner": "judge",
    "effortApplied": true,
    "effortWhy": "app already at the route effort",
    "answered": {
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "thinking": null
    },
    "usage": {
@@ -490,7 +490,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.0139,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "application": {
     "requested": "medium",
@@ -510,7 +510,7 @@ export const SNAPSHOT: unknown = {
    "requests": 1,
    "durationMs": 10,
    "usage": {
-    "claude-sonnet-5-5": {
+    "claude-sonnet-5-6": {
      "input": 500,
      "output": 300,
      "cacheRead": 29500,
@@ -521,7 +521,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.00695,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "checks": {
     "pass": 0,
@@ -551,7 +551,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -576,7 +576,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -601,7 +601,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -626,7 +626,7 @@ export const SNAPSHOT: unknown = {
    "method": "judge",
    "effective": {
     "tier": "T3",
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "effort": "medium",
     "owner": "judge",
     "reason": "feature; opus medium eligible",
@@ -639,7 +639,7 @@ export const SNAPSHOT: unknown = {
      "reason": "first route",
      "economics": {
       "current": null,
-      "candidate": "claude-opus-5-5/medium",
+      "candidate": "claude-opus-5-6/medium",
       "prefixTokens": 0,
       "writePenaltyUsd": 0,
       "ttlMs": 3600000,
@@ -893,8 +893,8 @@ export const SNAPSHOT: unknown = {
        },
        "prices": {
         "provider": "anthropic",
-        "source": "platform.claude.com pricing (Opus 5.5, Sonnet 5.5, Haiku 5.5 list prices)",
-        "checkedAt": "2026-10-17",
+        "source": "platform.claude.com pricing (Opus 5.6, Sonnet 5.6, Haiku 5.5 list prices; 5.5 prices are the same)",
+        "checkedAt": "2026-12-29",
         "rates": {
          "opus": {
           "input": 4,
@@ -935,7 +935,7 @@ export const SNAPSHOT: unknown = {
      "provenance": {
       "schema": 1,
       "fingerprint": "FP",
-      "priceBook": "anthropic 2026-10-17",
+      "priceBook": "anthropic 2026-12-29",
       "flags": {
        "executor": false,
        "learning": false,
@@ -1009,18 +1009,18 @@ export const SNAPSHOT: unknown = {
    "index": 0,
    "taskId": "task-1000000-1",
    "app": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "medium"
    },
    "sent": {
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "effort": "medium"
    },
    "owner": "judge",
    "effortApplied": true,
    "effortWhy": "app already at the route effort",
    "answered": {
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "thinking": null
    },
    "usage": {
@@ -1033,7 +1033,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.0139,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "application": {
     "requested": "medium",
@@ -1053,7 +1053,7 @@ export const SNAPSHOT: unknown = {
    "requests": 1,
    "durationMs": 10,
    "usage": {
-    "claude-sonnet-5-5": {
+    "claude-sonnet-5-6": {
      "input": 500,
      "output": 300,
      "cacheRead": 29500,
@@ -1064,7 +1064,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.00695,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "checks": {
     "pass": 0,
@@ -1094,7 +1094,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -1119,7 +1119,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -1134,7 +1134,7 @@ export const SNAPSHOT: unknown = {
    "method": "judge",
    "effective": {
     "tier": "T1",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "low",
     "owner": "judge",
     "reason": "feature; sonnet low eligible",
@@ -1147,7 +1147,7 @@ export const SNAPSHOT: unknown = {
      "reason": "first route",
      "economics": {
       "current": null,
-      "candidate": "claude-sonnet-5-5/low",
+      "candidate": "claude-sonnet-5-6/low",
       "prefixTokens": 0,
       "writePenaltyUsd": 0,
       "ttlMs": 3600000,
@@ -1379,8 +1379,8 @@ export const SNAPSHOT: unknown = {
        },
        "prices": {
         "provider": "anthropic",
-        "source": "platform.claude.com pricing (Opus 5.5, Sonnet 5.5, Haiku 5.5 list prices)",
-        "checkedAt": "2026-10-17",
+        "source": "platform.claude.com pricing (Opus 5.6, Sonnet 5.6, Haiku 5.5 list prices; 5.5 prices are the same)",
+        "checkedAt": "2026-12-29",
         "rates": {
          "opus": {
           "input": 4,
@@ -1421,7 +1421,7 @@ export const SNAPSHOT: unknown = {
      "provenance": {
       "schema": 1,
       "fingerprint": "FP",
-      "priceBook": "anthropic 2026-10-17",
+      "priceBook": "anthropic 2026-12-29",
       "flags": {
        "executor": false,
        "learning": false,
@@ -1497,18 +1497,18 @@ export const SNAPSHOT: unknown = {
    "index": 0,
    "taskId": "task-1000000-1",
    "app": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "medium"
    },
    "sent": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "low"
    },
    "owner": "judge",
    "effortApplied": true,
    "effortWhy": "effort shares the cache",
    "answered": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "thinking": null
    },
    "usage": {
@@ -1521,7 +1521,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.00695,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "application": {
     "requested": "low",
@@ -1541,7 +1541,7 @@ export const SNAPSHOT: unknown = {
    "requests": 1,
    "durationMs": 10,
    "usage": {
-    "claude-sonnet-5-5": {
+    "claude-sonnet-5-6": {
      "input": 500,
      "output": 300,
      "cacheRead": 29500,
@@ -1552,7 +1552,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.00695,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "checks": {
     "pass": 0,
@@ -1582,7 +1582,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -1607,7 +1607,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -1632,7 +1632,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -1911,8 +1911,8 @@ export const SNAPSHOT: unknown = {
        },
        "prices": {
         "provider": "anthropic",
-        "source": "platform.claude.com pricing (Opus 5.5, Sonnet 5.5, Haiku 5.5 list prices)",
-        "checkedAt": "2026-10-17",
+        "source": "platform.claude.com pricing (Opus 5.6, Sonnet 5.6, Haiku 5.5 list prices; 5.5 prices are the same)",
+        "checkedAt": "2026-12-29",
         "rates": {
          "opus": {
           "input": 4,
@@ -1953,7 +1953,7 @@ export const SNAPSHOT: unknown = {
      "provenance": {
       "schema": 1,
       "fingerprint": "FP",
-      "priceBook": "anthropic 2026-10-17",
+      "priceBook": "anthropic 2026-12-29",
       "flags": {
        "executor": false,
        "learning": false,
@@ -2029,7 +2029,7 @@ export const SNAPSHOT: unknown = {
    "index": 0,
    "taskId": "task-1000000-1",
    "app": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "medium"
    },
    "sent": {
@@ -2053,7 +2053,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000495,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "application": {
     "requested": "low",
@@ -2073,7 +2073,7 @@ export const SNAPSHOT: unknown = {
    "requests": 1,
    "durationMs": 10,
    "usage": {
-    "claude-sonnet-5-5": {
+    "claude-sonnet-5-6": {
      "input": 500,
      "output": 300,
      "cacheRead": 29500,
@@ -2084,7 +2084,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.00695,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "checks": {
     "pass": 0,
@@ -2114,7 +2114,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -2139,7 +2139,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -2154,7 +2154,7 @@ export const SNAPSHOT: unknown = {
    "method": "judge",
    "effective": {
     "tier": "T1",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "medium",
     "owner": "judge",
     "reason": "feature; sonnet medium eligible",
@@ -2167,7 +2167,7 @@ export const SNAPSHOT: unknown = {
      "reason": "first route",
      "economics": {
       "current": null,
-      "candidate": "claude-sonnet-5-5/medium",
+      "candidate": "claude-sonnet-5-6/medium",
       "prefixTokens": 0,
       "writePenaltyUsd": 0,
       "ttlMs": 3600000,
@@ -2399,8 +2399,8 @@ export const SNAPSHOT: unknown = {
        },
        "prices": {
         "provider": "anthropic",
-        "source": "platform.claude.com pricing (Opus 5.5, Sonnet 5.5, Haiku 5.5 list prices)",
-        "checkedAt": "2026-10-17",
+        "source": "platform.claude.com pricing (Opus 5.6, Sonnet 5.6, Haiku 5.5 list prices; 5.5 prices are the same)",
+        "checkedAt": "2026-12-29",
         "rates": {
          "opus": {
           "input": 4,
@@ -2441,7 +2441,7 @@ export const SNAPSHOT: unknown = {
      "provenance": {
       "schema": 1,
       "fingerprint": "FP",
-      "priceBook": "anthropic 2026-10-17",
+      "priceBook": "anthropic 2026-12-29",
       "flags": {
        "executor": false,
        "learning": false,
@@ -2517,18 +2517,18 @@ export const SNAPSHOT: unknown = {
    "index": 0,
    "taskId": "task-1000000-1",
    "app": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "medium"
    },
    "sent": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "medium"
    },
    "owner": "judge",
    "effortApplied": true,
    "effortWhy": "app already at the route effort",
    "answered": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "thinking": null
    },
    "usage": {
@@ -2541,7 +2541,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.01595,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "application": {
     "requested": "medium",
@@ -2561,7 +2561,7 @@ export const SNAPSHOT: unknown = {
    "requests": 1,
    "durationMs": 10,
    "usage": {
-    "claude-sonnet-5-5": {
+    "claude-sonnet-5-6": {
      "input": 500,
      "output": 300,
      "cacheRead": 29500,
@@ -2572,7 +2572,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.00695,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "checks": {
     "pass": 0,
@@ -2611,7 +2611,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -2636,7 +2636,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -2661,7 +2661,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -2676,7 +2676,7 @@ export const SNAPSHOT: unknown = {
    "method": "judge",
    "effective": {
     "tier": "T2",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "high",
     "owner": "cache-policy",
     "reason": "hold (votes), effort high",
@@ -2689,8 +2689,8 @@ export const SNAPSHOT: unknown = {
      "lowPenaltyPoint": false,
      "reason": "upgrade needs 2 votes",
      "economics": {
-      "current": "claude-sonnet-5-5/medium",
-      "candidate": "claude-opus-5-5/high",
+      "current": "claude-sonnet-5-6/medium",
+      "candidate": "claude-opus-5-6/high",
       "prefixTokens": 120000,
       "writePenaltyUsd": 0.948,
       "ttlMs": 3600000,
@@ -2877,7 +2877,7 @@ export const SNAPSHOT: unknown = {
        "route": {
         "tier": "T1",
         "family": "sonnet",
-        "model": "claude-sonnet-5-5",
+        "model": "claude-sonnet-5-6",
         "effort": "medium"
        },
        "running": "medium"
@@ -2885,7 +2885,7 @@ export const SNAPSHOT: unknown = {
       "usable": {
        "tier": "T1",
        "family": "sonnet",
-       "model": "claude-sonnet-5-5",
+       "model": "claude-sonnet-5-6",
        "effort": "medium"
       },
       "appEffort": "medium",
@@ -2905,7 +2905,7 @@ export const SNAPSHOT: unknown = {
       },
       "switching": {
        "cache": {
-        "model": "claude-sonnet-5-5",
+        "model": "claude-sonnet-5-6",
         "effort": "medium",
         "prefixTokens": 120000,
         "lastRequestAt": 1000000,
@@ -2977,8 +2977,8 @@ export const SNAPSHOT: unknown = {
        },
        "prices": {
         "provider": "anthropic",
-        "source": "platform.claude.com pricing (Opus 5.5, Sonnet 5.5, Haiku 5.5 list prices)",
-        "checkedAt": "2026-10-17",
+        "source": "platform.claude.com pricing (Opus 5.6, Sonnet 5.6, Haiku 5.5 list prices; 5.5 prices are the same)",
+        "checkedAt": "2026-12-29",
         "rates": {
          "opus": {
           "input": 4,
@@ -3021,7 +3021,7 @@ export const SNAPSHOT: unknown = {
      "provenance": {
       "schema": 1,
       "fingerprint": "FP",
-      "priceBook": "anthropic 2026-10-17",
+      "priceBook": "anthropic 2026-12-29",
       "flags": {
        "executor": false,
        "learning": false,
@@ -3081,7 +3081,7 @@ export const SNAPSHOT: unknown = {
     "basis": "measured"
    },
    "cache": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "medium",
     "prefixTokens": 120000,
     "effortSharesCache": true,
@@ -3097,18 +3097,18 @@ export const SNAPSHOT: unknown = {
    "index": 0,
    "taskId": "task-1000000-2",
    "app": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "medium"
    },
    "sent": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "high"
    },
    "owner": "cache-policy",
    "effortApplied": true,
    "effortWhy": "effort shares the cache",
    "answered": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "thinking": null
    },
    "usage": {
@@ -3121,7 +3121,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.01595,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "application": {
     "requested": "high",
@@ -3141,7 +3141,7 @@ export const SNAPSHOT: unknown = {
    "requests": 1,
    "durationMs": 10,
    "usage": {
-    "claude-sonnet-5-5": {
+    "claude-sonnet-5-6": {
      "input": 500,
      "output": 300,
      "cacheRead": 29500,
@@ -3152,7 +3152,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.00695,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "checks": {
     "pass": 0,
@@ -3194,7 +3194,7 @@ export const SNAPSHOT: unknown = {
    "method": "continuation",
    "effective": {
     "tier": "T3",
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "effort": "high",
     "owner": "continuation",
     "reason": "short go-ahead keeps the task; opus high eligible",
@@ -3206,8 +3206,8 @@ export const SNAPSHOT: unknown = {
      "lowPenaltyPoint": false,
      "reason": "upgrade confirmed",
      "economics": {
-      "current": "claude-sonnet-5-5/high",
-      "candidate": "claude-opus-5-5/high",
+      "current": "claude-sonnet-5-6/high",
+      "candidate": "claude-opus-5-6/high",
       "prefixTokens": 120000,
       "writePenaltyUsd": 0.948,
       "ttlMs": 3600000,
@@ -3341,7 +3341,7 @@ export const SNAPSHOT: unknown = {
        "route": {
         "tier": "T2",
         "family": "sonnet",
-        "model": "claude-sonnet-5-5",
+        "model": "claude-sonnet-5-6",
         "effort": "high"
        },
        "running": "high"
@@ -3349,7 +3349,7 @@ export const SNAPSHOT: unknown = {
       "usable": {
        "tier": "T2",
        "family": "sonnet",
-       "model": "claude-sonnet-5-5",
+       "model": "claude-sonnet-5-6",
        "effort": "high"
       },
       "appEffort": "medium",
@@ -3373,7 +3373,7 @@ export const SNAPSHOT: unknown = {
       },
       "switching": {
        "cache": {
-        "model": "claude-sonnet-5-5",
+        "model": "claude-sonnet-5-6",
         "effort": "high",
         "prefixTokens": 120000,
         "lastRequestAt": 1000000,
@@ -3449,8 +3449,8 @@ export const SNAPSHOT: unknown = {
        },
        "prices": {
         "provider": "anthropic",
-        "source": "platform.claude.com pricing (Opus 5.5, Sonnet 5.5, Haiku 5.5 list prices)",
-        "checkedAt": "2026-10-17",
+        "source": "platform.claude.com pricing (Opus 5.6, Sonnet 5.6, Haiku 5.5 list prices; 5.5 prices are the same)",
+        "checkedAt": "2026-12-29",
         "rates": {
          "opus": {
           "input": 4,
@@ -3492,7 +3492,7 @@ export const SNAPSHOT: unknown = {
      "provenance": {
       "schema": 1,
       "fingerprint": "FP",
-      "priceBook": "anthropic 2026-10-17",
+      "priceBook": "anthropic 2026-12-29",
       "flags": {
        "executor": false,
        "learning": false,
@@ -3525,7 +3525,7 @@ export const SNAPSHOT: unknown = {
     "basis": "measured"
    },
    "cache": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "high",
     "prefixTokens": 120000,
     "effortSharesCache": true,
@@ -3538,8 +3538,8 @@ export const SNAPSHOT: unknown = {
    "at": 1000000,
    "sessionId": "SESSION",
    "taskId": "task-1000000-2",
-   "from": "claude-sonnet-5-5",
-   "to": "claude-opus-5-5",
+   "from": "claude-sonnet-5-6",
+   "to": "claude-opus-5-6",
    "continuity": "kept",
    "prefixBefore": 120000,
    "prefixAfter": 120000,
@@ -3554,18 +3554,18 @@ export const SNAPSHOT: unknown = {
    "index": 0,
    "taskId": "task-1000000-2",
    "app": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "medium"
    },
    "sent": {
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "effort": "high"
    },
    "owner": "continuation",
    "effortApplied": true,
    "effortWhy": "effort shares the cache",
    "answered": {
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "thinking": null
    },
    "usage": {
@@ -3578,7 +3578,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.0319,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "application": {
     "requested": "high",
@@ -3598,7 +3598,7 @@ export const SNAPSHOT: unknown = {
    "requests": 1,
    "durationMs": 10,
    "usage": {
-    "claude-sonnet-5-5": {
+    "claude-sonnet-5-6": {
      "input": 500,
      "output": 300,
      "cacheRead": 29500,
@@ -3609,7 +3609,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.00695,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "checks": {
     "pass": 0,
@@ -3639,7 +3639,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -3664,7 +3664,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -3679,7 +3679,7 @@ export const SNAPSHOT: unknown = {
    "method": "judge",
    "effective": {
     "tier": "T1",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "medium",
     "owner": "judge",
     "reason": "feature; sonnet medium eligible",
@@ -3692,7 +3692,7 @@ export const SNAPSHOT: unknown = {
      "reason": "first route",
      "economics": {
       "current": null,
-      "candidate": "claude-sonnet-5-5/medium",
+      "candidate": "claude-sonnet-5-6/medium",
       "prefixTokens": 0,
       "writePenaltyUsd": 0,
       "ttlMs": 3600000,
@@ -3924,8 +3924,8 @@ export const SNAPSHOT: unknown = {
        },
        "prices": {
         "provider": "anthropic",
-        "source": "platform.claude.com pricing (Opus 5.5, Sonnet 5.5, Haiku 5.5 list prices)",
-        "checkedAt": "2026-10-17",
+        "source": "platform.claude.com pricing (Opus 5.6, Sonnet 5.6, Haiku 5.5 list prices; 5.5 prices are the same)",
+        "checkedAt": "2026-12-29",
         "rates": {
          "opus": {
           "input": 4,
@@ -3966,7 +3966,7 @@ export const SNAPSHOT: unknown = {
      "provenance": {
       "schema": 1,
       "fingerprint": "FP",
-      "priceBook": "anthropic 2026-10-17",
+      "priceBook": "anthropic 2026-12-29",
       "flags": {
        "executor": false,
        "learning": false,
@@ -4042,18 +4042,18 @@ export const SNAPSHOT: unknown = {
    "index": 0,
    "taskId": "task-1000000-1",
    "app": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "medium"
    },
    "sent": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "medium"
    },
    "owner": "judge",
    "effortApplied": true,
    "effortWhy": "app already at the route effort",
    "answered": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "thinking": null
    },
    "usage": {
@@ -4066,7 +4066,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.01595,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "application": {
     "requested": "medium",
@@ -4086,7 +4086,7 @@ export const SNAPSHOT: unknown = {
    "requests": 1,
    "durationMs": 10,
    "usage": {
-    "claude-sonnet-5-5": {
+    "claude-sonnet-5-6": {
      "input": 500,
      "output": 300,
      "cacheRead": 29500,
@@ -4097,7 +4097,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.00695,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "checks": {
     "pass": 0,
@@ -4136,7 +4136,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -4161,7 +4161,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -4186,7 +4186,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -4211,7 +4211,7 @@ export const SNAPSHOT: unknown = {
    "method": "judge",
    "effective": {
     "tier": "T3",
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "effort": "high",
     "owner": "quality-escalation",
     "reason": "floor T3: sonnet medium is ruled out for this task (ineligible)",
@@ -4223,8 +4223,8 @@ export const SNAPSHOT: unknown = {
      "lowPenaltyPoint": false,
      "reason": "mandatory quality floor",
      "economics": {
-      "current": "claude-sonnet-5-5/medium",
-      "candidate": "claude-opus-5-5/high",
+      "current": "claude-sonnet-5-6/medium",
+      "candidate": "claude-opus-5-6/high",
       "prefixTokens": 120000,
       "writePenaltyUsd": 0.948,
       "ttlMs": 3600000,
@@ -4392,7 +4392,7 @@ export const SNAPSHOT: unknown = {
        "route": {
         "tier": "T1",
         "family": "sonnet",
-        "model": "claude-sonnet-5-5",
+        "model": "claude-sonnet-5-6",
         "effort": "medium"
        },
        "running": "medium"
@@ -4400,7 +4400,7 @@ export const SNAPSHOT: unknown = {
       "usable": {
        "tier": "T1",
        "family": "sonnet",
-       "model": "claude-sonnet-5-5",
+       "model": "claude-sonnet-5-6",
        "effort": "medium"
       },
       "appEffort": "medium",
@@ -4420,7 +4420,7 @@ export const SNAPSHOT: unknown = {
       },
       "switching": {
        "cache": {
-        "model": "claude-sonnet-5-5",
+        "model": "claude-sonnet-5-6",
         "effort": "medium",
         "prefixTokens": 120000,
         "lastRequestAt": 1000000,
@@ -4492,8 +4492,8 @@ export const SNAPSHOT: unknown = {
        },
        "prices": {
         "provider": "anthropic",
-        "source": "platform.claude.com pricing (Opus 5.5, Sonnet 5.5, Haiku 5.5 list prices)",
-        "checkedAt": "2026-10-17",
+        "source": "platform.claude.com pricing (Opus 5.6, Sonnet 5.6, Haiku 5.5 list prices; 5.5 prices are the same)",
+        "checkedAt": "2026-12-29",
         "rates": {
          "opus": {
           "input": 4,
@@ -4535,7 +4535,7 @@ export const SNAPSHOT: unknown = {
      "provenance": {
       "schema": 1,
       "fingerprint": "FP",
-      "priceBook": "anthropic 2026-10-17",
+      "priceBook": "anthropic 2026-12-29",
       "flags": {
        "executor": false,
        "learning": false,
@@ -4597,7 +4597,7 @@ export const SNAPSHOT: unknown = {
     "basis": "measured"
    },
    "cache": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "medium",
     "prefixTokens": 120000,
     "effortSharesCache": true,
@@ -4610,8 +4610,8 @@ export const SNAPSHOT: unknown = {
    "at": 1000000,
    "sessionId": "SESSION",
    "taskId": "task-1000000-2",
-   "from": "claude-sonnet-5-5",
-   "to": "claude-opus-5-5",
+   "from": "claude-sonnet-5-6",
+   "to": "claude-opus-5-6",
    "continuity": "kept",
    "prefixBefore": 120000,
    "prefixAfter": 120000,
@@ -4626,18 +4626,18 @@ export const SNAPSHOT: unknown = {
    "index": 0,
    "taskId": "task-1000000-2",
    "app": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "medium"
    },
    "sent": {
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "effort": "high"
    },
    "owner": "quality-escalation",
    "effortApplied": true,
    "effortWhy": "effort shares the cache",
    "answered": {
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "thinking": null
    },
    "usage": {
@@ -4650,7 +4650,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.0319,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "application": {
     "requested": "high",
@@ -4670,7 +4670,7 @@ export const SNAPSHOT: unknown = {
    "requests": 1,
    "durationMs": 10,
    "usage": {
-    "claude-sonnet-5-5": {
+    "claude-sonnet-5-6": {
      "input": 500,
      "output": 300,
      "cacheRead": 29500,
@@ -4681,7 +4681,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.00695,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "checks": {
     "pass": 0,
@@ -4711,7 +4711,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -4739,7 +4739,7 @@ export const SNAPSHOT: unknown = {
    "method": "fallback",
    "effective": {
     "tier": "T3",
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "effort": "medium",
     "owner": "fallback",
     "reason": "feature; opus medium eligible",
@@ -4752,7 +4752,7 @@ export const SNAPSHOT: unknown = {
      "reason": "first route",
      "economics": {
       "current": null,
-      "candidate": "claude-opus-5-5/medium",
+      "candidate": "claude-opus-5-6/medium",
       "prefixTokens": 0,
       "writePenaltyUsd": 0,
       "ttlMs": 3600000,
@@ -4987,8 +4987,8 @@ export const SNAPSHOT: unknown = {
        },
        "prices": {
         "provider": "anthropic",
-        "source": "platform.claude.com pricing (Opus 5.5, Sonnet 5.5, Haiku 5.5 list prices)",
-        "checkedAt": "2026-10-17",
+        "source": "platform.claude.com pricing (Opus 5.6, Sonnet 5.6, Haiku 5.5 list prices; 5.5 prices are the same)",
+        "checkedAt": "2026-12-29",
         "rates": {
          "opus": {
           "input": 4,
@@ -5030,7 +5030,7 @@ export const SNAPSHOT: unknown = {
      "provenance": {
       "schema": 1,
       "fingerprint": "FP",
-      "priceBook": "anthropic 2026-10-17",
+      "priceBook": "anthropic 2026-12-29",
       "flags": {
        "executor": false,
        "learning": false,
@@ -5082,18 +5082,18 @@ export const SNAPSHOT: unknown = {
    "index": 0,
    "taskId": "task-1000000-1",
    "app": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "medium"
    },
    "sent": {
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "effort": "medium"
    },
    "owner": "fallback",
    "effortApplied": true,
    "effortWhy": "app already at the route effort",
    "answered": {
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "thinking": null
    },
    "usage": {
@@ -5106,7 +5106,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.0139,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "application": {
     "requested": "medium",
@@ -5126,7 +5126,7 @@ export const SNAPSHOT: unknown = {
    "requests": 1,
    "durationMs": 10,
    "usage": {
-    "claude-sonnet-5-5": {
+    "claude-sonnet-5-6": {
      "input": 500,
      "output": 300,
      "cacheRead": 29500,
@@ -5137,7 +5137,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.00695,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "checks": {
     "pass": 0,
@@ -5179,7 +5179,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -5204,7 +5204,7 @@ export const SNAPSHOT: unknown = {
    "method": "fallback",
    "effective": {
     "tier": "T1",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "medium",
     "owner": "fallback",
     "reason": "judges; sonnet medium eligible",
@@ -5217,7 +5217,7 @@ export const SNAPSHOT: unknown = {
      "reason": "first route",
      "economics": {
       "current": null,
-      "candidate": "claude-sonnet-5-5/medium",
+      "candidate": "claude-sonnet-5-6/medium",
       "prefixTokens": 0,
       "writePenaltyUsd": 0,
       "ttlMs": 3600000,
@@ -5441,8 +5441,8 @@ export const SNAPSHOT: unknown = {
        },
        "prices": {
         "provider": "anthropic",
-        "source": "platform.claude.com pricing (Opus 5.5, Sonnet 5.5, Haiku 5.5 list prices)",
-        "checkedAt": "2026-10-17",
+        "source": "platform.claude.com pricing (Opus 5.6, Sonnet 5.6, Haiku 5.5 list prices; 5.5 prices are the same)",
+        "checkedAt": "2026-12-29",
         "rates": {
          "opus": {
           "input": 4,
@@ -5484,7 +5484,7 @@ export const SNAPSHOT: unknown = {
      "provenance": {
       "schema": 1,
       "fingerprint": "FP",
-      "priceBook": "anthropic 2026-10-17",
+      "priceBook": "anthropic 2026-12-29",
       "flags": {
        "executor": false,
        "learning": false,
@@ -5536,18 +5536,18 @@ export const SNAPSHOT: unknown = {
    "index": 0,
    "taskId": "task-1000000-1",
    "app": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "medium"
    },
    "sent": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "medium"
    },
    "owner": "fallback",
    "effortApplied": true,
    "effortWhy": "app already at the route effort",
    "answered": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "thinking": null
    },
    "usage": {
@@ -5560,7 +5560,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.00695,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "application": {
     "requested": "medium",
@@ -5580,7 +5580,7 @@ export const SNAPSHOT: unknown = {
    "requests": 1,
    "durationMs": 10,
    "usage": {
-    "claude-sonnet-5-5": {
+    "claude-sonnet-5-6": {
      "input": 500,
      "output": 300,
      "cacheRead": 29500,
@@ -5591,7 +5591,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.00695,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "checks": {
     "pass": 0,
@@ -5645,7 +5645,7 @@ export const SNAPSHOT: unknown = {
    "method": "fallback",
    "effective": {
     "tier": "T1",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "medium",
     "owner": "fallback",
     "reason": "judges; sonnet medium eligible",
@@ -5658,7 +5658,7 @@ export const SNAPSHOT: unknown = {
      "reason": "first route",
      "economics": {
       "current": null,
-      "candidate": "claude-sonnet-5-5/medium",
+      "candidate": "claude-sonnet-5-6/medium",
       "prefixTokens": 0,
       "writePenaltyUsd": 0,
       "ttlMs": 3600000,
@@ -5875,8 +5875,8 @@ export const SNAPSHOT: unknown = {
        },
        "prices": {
         "provider": "anthropic",
-        "source": "platform.claude.com pricing (Opus 5.5, Sonnet 5.5, Haiku 5.5 list prices)",
-        "checkedAt": "2026-10-17",
+        "source": "platform.claude.com pricing (Opus 5.6, Sonnet 5.6, Haiku 5.5 list prices; 5.5 prices are the same)",
+        "checkedAt": "2026-12-29",
         "rates": {
          "opus": {
           "input": 4,
@@ -5918,7 +5918,7 @@ export const SNAPSHOT: unknown = {
      "provenance": {
       "schema": 1,
       "fingerprint": "FP",
-      "priceBook": "anthropic 2026-10-17",
+      "priceBook": "anthropic 2026-12-29",
       "flags": {
        "executor": false,
        "learning": false,
@@ -5970,18 +5970,18 @@ export const SNAPSHOT: unknown = {
    "index": 0,
    "taskId": "task-1000000-1",
    "app": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "medium"
    },
    "sent": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "medium"
    },
    "owner": "fallback",
    "effortApplied": true,
    "effortWhy": "app already at the route effort",
    "answered": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "thinking": null
    },
    "usage": {
@@ -5994,7 +5994,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.00695,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "application": {
     "requested": "medium",
@@ -6014,7 +6014,7 @@ export const SNAPSHOT: unknown = {
    "requests": 1,
    "durationMs": 10,
    "usage": {
-    "claude-sonnet-5-5": {
+    "claude-sonnet-5-6": {
      "input": 500,
      "output": 300,
      "cacheRead": 29500,
@@ -6025,7 +6025,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.00695,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "checks": {
     "pass": 0,
@@ -6054,7 +6054,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -6079,7 +6079,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -6094,7 +6094,7 @@ export const SNAPSHOT: unknown = {
    "method": "judge",
    "effective": {
     "tier": "T2",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "high",
     "owner": "judge",
     "reason": "feature; sonnet high eligible",
@@ -6107,7 +6107,7 @@ export const SNAPSHOT: unknown = {
      "reason": "first route",
      "economics": {
       "current": null,
-      "candidate": "claude-sonnet-5-5/high",
+      "candidate": "claude-sonnet-5-6/high",
       "prefixTokens": 0,
       "writePenaltyUsd": 0,
       "ttlMs": 3600000,
@@ -6339,8 +6339,8 @@ export const SNAPSHOT: unknown = {
        },
        "prices": {
         "provider": "anthropic",
-        "source": "platform.claude.com pricing (Opus 5.5, Sonnet 5.5, Haiku 5.5 list prices)",
-        "checkedAt": "2026-10-17",
+        "source": "platform.claude.com pricing (Opus 5.6, Sonnet 5.6, Haiku 5.5 list prices; 5.5 prices are the same)",
+        "checkedAt": "2026-12-29",
         "rates": {
          "opus": {
           "input": 4,
@@ -6381,7 +6381,7 @@ export const SNAPSHOT: unknown = {
      "provenance": {
       "schema": 1,
       "fingerprint": "FP",
-      "priceBook": "anthropic 2026-10-17",
+      "priceBook": "anthropic 2026-12-29",
       "flags": {
        "executor": false,
        "learning": false,
@@ -6457,18 +6457,18 @@ export const SNAPSHOT: unknown = {
    "index": 0,
    "taskId": "task-1000000-1",
    "app": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "medium"
    },
    "sent": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "high"
    },
    "owner": "judge",
    "effortApplied": true,
    "effortWhy": "effort shares the cache",
    "answered": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "thinking": null
    },
    "usage": {
@@ -6481,7 +6481,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.00695,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "application": {
     "requested": "high",
@@ -6501,7 +6501,7 @@ export const SNAPSHOT: unknown = {
    "requests": 1,
    "durationMs": 10,
    "usage": {
-    "claude-sonnet-5-5": {
+    "claude-sonnet-5-6": {
      "input": 500,
      "output": 300,
      "cacheRead": 29500,
@@ -6512,7 +6512,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.00695,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "checks": {
     "pass": 0,
@@ -6551,7 +6551,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -6577,7 +6577,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000408,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -6602,7 +6602,7 @@ export const SNAPSHOT: unknown = {
    "method": "fallback",
    "effective": {
     "tier": "T2",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "high",
     "owner": "fallback",
     "reason": "feature; sonnet high eligible",
@@ -6614,8 +6614,8 @@ export const SNAPSHOT: unknown = {
      "lowPenaltyPoint": false,
      "reason": "same route",
      "economics": {
-      "current": "claude-sonnet-5-5/high",
-      "candidate": "claude-sonnet-5-5/high",
+      "current": "claude-sonnet-5-6/high",
+      "candidate": "claude-sonnet-5-6/high",
       "prefixTokens": 30000,
       "writePenaltyUsd": 0,
       "ttlMs": 3600000,
@@ -6757,7 +6757,7 @@ export const SNAPSHOT: unknown = {
        "route": {
         "tier": "T2",
         "family": "sonnet",
-        "model": "claude-sonnet-5-5",
+        "model": "claude-sonnet-5-6",
         "effort": "high"
        },
        "running": "high"
@@ -6765,7 +6765,7 @@ export const SNAPSHOT: unknown = {
       "usable": {
        "tier": "T2",
        "family": "sonnet",
-       "model": "claude-sonnet-5-5",
+       "model": "claude-sonnet-5-6",
        "effort": "high"
       },
       "appEffort": "medium",
@@ -6789,7 +6789,7 @@ export const SNAPSHOT: unknown = {
       },
       "switching": {
        "cache": {
-        "model": "claude-sonnet-5-5",
+        "model": "claude-sonnet-5-6",
         "effort": "high",
         "prefixTokens": 30000,
         "lastRequestAt": 1000000,
@@ -6861,8 +6861,8 @@ export const SNAPSHOT: unknown = {
        },
        "prices": {
         "provider": "anthropic",
-        "source": "platform.claude.com pricing (Opus 5.5, Sonnet 5.5, Haiku 5.5 list prices)",
-        "checkedAt": "2026-10-17",
+        "source": "platform.claude.com pricing (Opus 5.6, Sonnet 5.6, Haiku 5.5 list prices; 5.5 prices are the same)",
+        "checkedAt": "2026-12-29",
         "rates": {
          "opus": {
           "input": 4,
@@ -6905,7 +6905,7 @@ export const SNAPSHOT: unknown = {
      "provenance": {
       "schema": 1,
       "fingerprint": "FP",
-      "priceBook": "anthropic 2026-10-17",
+      "priceBook": "anthropic 2026-12-29",
       "flags": {
        "executor": false,
        "learning": false,
@@ -6941,7 +6941,7 @@ export const SNAPSHOT: unknown = {
     "basis": "measured"
    },
    "cache": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "high",
     "prefixTokens": 30000,
     "effortSharesCache": true,
@@ -6957,18 +6957,18 @@ export const SNAPSHOT: unknown = {
    "index": 0,
    "taskId": "task-1000000-1",
    "app": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "medium"
    },
    "sent": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "high"
    },
    "owner": "fallback",
    "effortApplied": true,
    "effortWhy": "effort shares the cache",
    "answered": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "thinking": null
    },
    "usage": {
@@ -6981,7 +6981,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.00695,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "application": {
     "requested": "high",
@@ -7001,7 +7001,7 @@ export const SNAPSHOT: unknown = {
    "requests": 1,
    "durationMs": 10,
    "usage": {
-    "claude-sonnet-5-5": {
+    "claude-sonnet-5-6": {
      "input": 500,
      "output": 300,
      "cacheRead": 29500,
@@ -7012,7 +7012,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.00695,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "checks": {
     "pass": 0,
@@ -7042,7 +7042,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -7067,7 +7067,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -7092,7 +7092,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -7107,7 +7107,7 @@ export const SNAPSHOT: unknown = {
    "method": "judge",
    "effective": {
     "tier": "T3",
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "effort": "high",
     "owner": "judge",
     "reason": "feature; opus high eligible",
@@ -7120,7 +7120,7 @@ export const SNAPSHOT: unknown = {
      "reason": "first route",
      "economics": {
       "current": null,
-      "candidate": "claude-opus-5-5/high",
+      "candidate": "claude-opus-5-6/high",
       "prefixTokens": 0,
       "writePenaltyUsd": 0,
       "ttlMs": 3600000,
@@ -7370,8 +7370,8 @@ export const SNAPSHOT: unknown = {
        },
        "prices": {
         "provider": "anthropic",
-        "source": "platform.claude.com pricing (Opus 5.5, Sonnet 5.5, Haiku 5.5 list prices)",
-        "checkedAt": "2026-10-17",
+        "source": "platform.claude.com pricing (Opus 5.6, Sonnet 5.6, Haiku 5.5 list prices; 5.5 prices are the same)",
+        "checkedAt": "2026-12-29",
         "rates": {
          "opus": {
           "input": 4,
@@ -7412,7 +7412,7 @@ export const SNAPSHOT: unknown = {
      "provenance": {
       "schema": 1,
       "fingerprint": "FP",
-      "priceBook": "anthropic 2026-10-17",
+      "priceBook": "anthropic 2026-12-29",
       "flags": {
        "executor": false,
        "learning": false,
@@ -7488,18 +7488,18 @@ export const SNAPSHOT: unknown = {
    "index": 0,
    "taskId": "task-1000000-1",
    "app": {
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "effort": "medium"
    },
    "sent": {
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "effort": "high"
    },
    "owner": "judge",
    "effortApplied": true,
    "effortWhy": "effort shares the cache",
    "answered": {
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "thinking": null
    },
    "usage": {
@@ -7512,7 +7512,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.0139,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "application": {
     "requested": "high",
@@ -7532,7 +7532,7 @@ export const SNAPSHOT: unknown = {
    "requests": 1,
    "durationMs": 10,
    "usage": {
-    "claude-opus-5-5": {
+    "claude-opus-5-6": {
      "input": 500,
      "output": 300,
      "cacheRead": 29500,
@@ -7543,7 +7543,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.0139,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "checks": {
     "pass": 0,
@@ -7582,7 +7582,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -7607,7 +7607,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -7632,7 +7632,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -7657,7 +7657,7 @@ export const SNAPSHOT: unknown = {
    "method": "judge",
    "effective": {
     "tier": "T3",
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "effort": "low",
     "owner": "judge",
     "reason": "feature; opus low eligible",
@@ -7669,8 +7669,8 @@ export const SNAPSHOT: unknown = {
      "lowPenaltyPoint": false,
      "reason": "effort change on the same model",
      "economics": {
-      "current": "claude-opus-5-5/high",
-      "candidate": "claude-opus-5-5/low",
+      "current": "claude-opus-5-6/high",
+      "candidate": "claude-opus-5-6/low",
       "prefixTokens": 30000,
       "writePenaltyUsd": 0,
       "ttlMs": 3600000,
@@ -7836,7 +7836,7 @@ export const SNAPSHOT: unknown = {
        "route": {
         "tier": "T3",
         "family": "opus",
-        "model": "claude-opus-5-5",
+        "model": "claude-opus-5-6",
         "effort": "high"
        },
        "running": "high"
@@ -7844,7 +7844,7 @@ export const SNAPSHOT: unknown = {
       "usable": {
        "tier": "T3",
        "family": "opus",
-       "model": "claude-opus-5-5",
+       "model": "claude-opus-5-6",
        "effort": "high"
       },
       "appEffort": "medium",
@@ -7868,7 +7868,7 @@ export const SNAPSHOT: unknown = {
       },
       "switching": {
        "cache": {
-        "model": "claude-opus-5-5",
+        "model": "claude-opus-5-6",
         "effort": "high",
         "prefixTokens": 30000,
         "lastRequestAt": 1000000,
@@ -7940,8 +7940,8 @@ export const SNAPSHOT: unknown = {
        },
        "prices": {
         "provider": "anthropic",
-        "source": "platform.claude.com pricing (Opus 5.5, Sonnet 5.5, Haiku 5.5 list prices)",
-        "checkedAt": "2026-10-17",
+        "source": "platform.claude.com pricing (Opus 5.6, Sonnet 5.6, Haiku 5.5 list prices; 5.5 prices are the same)",
+        "checkedAt": "2026-12-29",
         "rates": {
          "opus": {
           "input": 4,
@@ -7983,7 +7983,7 @@ export const SNAPSHOT: unknown = {
      "provenance": {
       "schema": 1,
       "fingerprint": "FP",
-      "priceBook": "anthropic 2026-10-17",
+      "priceBook": "anthropic 2026-12-29",
       "flags": {
        "executor": false,
        "learning": false,
@@ -8037,7 +8037,7 @@ export const SNAPSHOT: unknown = {
     "basis": "measured"
    },
    "cache": {
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "effort": "high",
     "prefixTokens": 30000,
     "effortSharesCache": true,
@@ -8053,18 +8053,18 @@ export const SNAPSHOT: unknown = {
    "index": 0,
    "taskId": "task-1000000-1",
    "app": {
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "effort": "medium"
    },
    "sent": {
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "effort": "low"
    },
    "owner": "judge",
    "effortApplied": true,
    "effortWhy": "effort shares the cache",
    "answered": {
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "thinking": null
    },
    "usage": {
@@ -8077,7 +8077,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.0139,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "application": {
     "requested": "low",
@@ -8097,7 +8097,7 @@ export const SNAPSHOT: unknown = {
    "requests": 1,
    "durationMs": 10,
    "usage": {
-    "claude-opus-5-5": {
+    "claude-opus-5-6": {
      "input": 500,
      "output": 300,
      "cacheRead": 29500,
@@ -8108,7 +8108,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.0139,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "checks": {
     "pass": 0,
@@ -8138,7 +8138,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -8163,7 +8163,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -8188,7 +8188,7 @@ export const SNAPSHOT: unknown = {
    "method": "judge",
    "effective": {
     "tier": "T3",
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "effort": "high",
     "owner": "user-override",
     "reason": "user: am:opus",
@@ -8415,8 +8415,8 @@ export const SNAPSHOT: unknown = {
        },
        "prices": {
         "provider": "anthropic",
-        "source": "platform.claude.com pricing (Opus 5.5, Sonnet 5.5, Haiku 5.5 list prices)",
-        "checkedAt": "2026-10-17",
+        "source": "platform.claude.com pricing (Opus 5.6, Sonnet 5.6, Haiku 5.5 list prices; 5.5 prices are the same)",
+        "checkedAt": "2026-12-29",
         "rates": {
          "opus": {
           "input": 4,
@@ -8457,7 +8457,7 @@ export const SNAPSHOT: unknown = {
      "provenance": {
       "schema": 1,
       "fingerprint": "FP",
-      "priceBook": "anthropic 2026-10-17",
+      "priceBook": "anthropic 2026-12-29",
       "flags": {
        "executor": false,
        "learning": false,
@@ -8509,18 +8509,18 @@ export const SNAPSHOT: unknown = {
    "index": 0,
    "taskId": "task-1000000-1",
    "app": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "medium"
    },
    "sent": {
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "effort": "high"
    },
    "owner": "user-override",
    "effortApplied": true,
    "effortWhy": "effort shares the cache",
    "answered": {
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "thinking": null
    },
    "usage": {
@@ -8533,7 +8533,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.0139,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "application": {
     "requested": "high",
@@ -8553,7 +8553,7 @@ export const SNAPSHOT: unknown = {
    "requests": 1,
    "durationMs": 10,
    "usage": {
-    "claude-sonnet-5-5": {
+    "claude-sonnet-5-6": {
      "input": 500,
      "output": 300,
      "cacheRead": 29500,
@@ -8564,7 +8564,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.00695,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "checks": {
     "pass": 0,
@@ -8594,7 +8594,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -8619,7 +8619,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -8634,7 +8634,7 @@ export const SNAPSHOT: unknown = {
    "method": "judge",
    "effective": {
     "tier": "T1",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "medium",
     "owner": "judge",
     "reason": "feature; sonnet medium eligible",
@@ -8647,7 +8647,7 @@ export const SNAPSHOT: unknown = {
      "reason": "first route",
      "economics": {
       "current": null,
-      "candidate": "claude-sonnet-5-5/medium",
+      "candidate": "claude-sonnet-5-6/medium",
       "prefixTokens": 0,
       "writePenaltyUsd": 0,
       "ttlMs": 3600000,
@@ -8879,8 +8879,8 @@ export const SNAPSHOT: unknown = {
        },
        "prices": {
         "provider": "anthropic",
-        "source": "platform.claude.com pricing (Opus 5.5, Sonnet 5.5, Haiku 5.5 list prices)",
-        "checkedAt": "2026-10-17",
+        "source": "platform.claude.com pricing (Opus 5.6, Sonnet 5.6, Haiku 5.5 list prices; 5.5 prices are the same)",
+        "checkedAt": "2026-12-29",
         "rates": {
          "opus": {
           "input": 4,
@@ -8921,7 +8921,7 @@ export const SNAPSHOT: unknown = {
      "provenance": {
       "schema": 1,
       "fingerprint": "FP",
-      "priceBook": "anthropic 2026-10-17",
+      "priceBook": "anthropic 2026-12-29",
       "flags": {
        "executor": false,
        "learning": false,
@@ -8997,18 +8997,18 @@ export const SNAPSHOT: unknown = {
    "index": 0,
    "taskId": "task-1000000-1",
    "app": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "medium"
    },
    "sent": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "medium"
    },
    "owner": "judge",
    "effortApplied": true,
    "effortWhy": "app already at the route effort",
    "answered": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "thinking": null
    },
    "usage": {
@@ -9021,7 +9021,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.00695,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "application": {
     "requested": "medium",
@@ -9041,7 +9041,7 @@ export const SNAPSHOT: unknown = {
    "requests": 1,
    "durationMs": 10,
    "usage": {
-    "claude-sonnet-5-5": {
+    "claude-sonnet-5-6": {
      "input": 500,
      "output": 300,
      "cacheRead": 29500,
@@ -9052,7 +9052,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.00695,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "checks": {
     "pass": 0,
@@ -9091,7 +9091,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -9116,7 +9116,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -9141,7 +9141,7 @@ export const SNAPSHOT: unknown = {
    "method": "judge",
    "effective": {
     "tier": "T2",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "high",
     "owner": "user-override",
     "reason": "user: use",
@@ -9286,7 +9286,7 @@ export const SNAPSHOT: unknown = {
        "route": {
         "tier": "T1",
         "family": "sonnet",
-        "model": "claude-sonnet-5-5",
+        "model": "claude-sonnet-5-6",
         "effort": "medium"
        },
        "running": "medium"
@@ -9294,7 +9294,7 @@ export const SNAPSHOT: unknown = {
       "usable": {
        "tier": "T1",
        "family": "sonnet",
-       "model": "claude-sonnet-5-5",
+       "model": "claude-sonnet-5-6",
        "effort": "medium"
       },
       "appEffort": "medium",
@@ -9314,7 +9314,7 @@ export const SNAPSHOT: unknown = {
       },
       "switching": {
        "cache": {
-        "model": "claude-sonnet-5-5",
+        "model": "claude-sonnet-5-6",
         "effort": "medium",
         "prefixTokens": 30000,
         "lastRequestAt": 1000000,
@@ -9386,8 +9386,8 @@ export const SNAPSHOT: unknown = {
        },
        "prices": {
         "provider": "anthropic",
-        "source": "platform.claude.com pricing (Opus 5.5, Sonnet 5.5, Haiku 5.5 list prices)",
-        "checkedAt": "2026-10-17",
+        "source": "platform.claude.com pricing (Opus 5.6, Sonnet 5.6, Haiku 5.5 list prices; 5.5 prices are the same)",
+        "checkedAt": "2026-12-29",
         "rates": {
          "opus": {
           "input": 4,
@@ -9429,7 +9429,7 @@ export const SNAPSHOT: unknown = {
      "provenance": {
       "schema": 1,
       "fingerprint": "FP",
-      "priceBook": "anthropic 2026-10-17",
+      "priceBook": "anthropic 2026-12-29",
       "flags": {
        "executor": false,
        "learning": false,
@@ -9466,7 +9466,7 @@ export const SNAPSHOT: unknown = {
     "basis": "measured"
    },
    "cache": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "medium",
     "prefixTokens": 30000,
     "effortSharesCache": true,
@@ -9482,18 +9482,18 @@ export const SNAPSHOT: unknown = {
    "index": 0,
    "taskId": "task-1000000-2",
    "app": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "medium"
    },
    "sent": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "high"
    },
    "owner": "user-override",
    "effortApplied": true,
    "effortWhy": "effort shares the cache",
    "answered": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "thinking": null
    },
    "usage": {
@@ -9506,7 +9506,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.00695,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "application": {
     "requested": "high",
@@ -9526,7 +9526,7 @@ export const SNAPSHOT: unknown = {
    "requests": 1,
    "durationMs": 10,
    "usage": {
-    "claude-sonnet-5-5": {
+    "claude-sonnet-5-6": {
      "input": 500,
      "output": 300,
      "cacheRead": 29500,
@@ -9537,7 +9537,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.00695,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "checks": {
     "pass": 0,
@@ -9567,7 +9567,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -9592,7 +9592,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -9607,7 +9607,7 @@ export const SNAPSHOT: unknown = {
    "method": "judge",
    "effective": {
     "tier": "T2",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "high",
     "owner": "judge",
     "reason": "feature; sonnet high eligible",
@@ -9620,7 +9620,7 @@ export const SNAPSHOT: unknown = {
      "reason": "first route",
      "economics": {
       "current": null,
-      "candidate": "claude-sonnet-5-5/high",
+      "candidate": "claude-sonnet-5-6/high",
       "prefixTokens": 0,
       "writePenaltyUsd": 0,
       "ttlMs": 3600000,
@@ -9852,8 +9852,8 @@ export const SNAPSHOT: unknown = {
        },
        "prices": {
         "provider": "anthropic",
-        "source": "platform.claude.com pricing (Opus 5.5, Sonnet 5.5, Haiku 5.5 list prices)",
-        "checkedAt": "2026-10-17",
+        "source": "platform.claude.com pricing (Opus 5.6, Sonnet 5.6, Haiku 5.5 list prices; 5.5 prices are the same)",
+        "checkedAt": "2026-12-29",
         "rates": {
          "opus": {
           "input": 4,
@@ -9894,7 +9894,7 @@ export const SNAPSHOT: unknown = {
      "provenance": {
       "schema": 1,
       "fingerprint": "FP",
-      "priceBook": "anthropic 2026-10-17",
+      "priceBook": "anthropic 2026-12-29",
       "flags": {
        "executor": false,
        "learning": false,
@@ -9970,18 +9970,18 @@ export const SNAPSHOT: unknown = {
    "index": 0,
    "taskId": "task-1000000-1",
    "app": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "medium"
    },
    "sent": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "high"
    },
    "owner": "judge",
    "effortApplied": true,
    "effortWhy": "effort shares the cache",
    "answered": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "thinking": null
    },
    "usage": {
@@ -9994,7 +9994,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.00695,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "application": {
     "requested": "high",
@@ -10014,7 +10014,7 @@ export const SNAPSHOT: unknown = {
    "requests": 1,
    "durationMs": 10,
    "usage": {
-    "claude-sonnet-5-5": {
+    "claude-sonnet-5-6": {
      "input": 500,
      "output": 300,
      "cacheRead": 29500,
@@ -10025,7 +10025,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.00695,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "checks": {
     "pass": 0,
@@ -10064,7 +10064,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -10089,7 +10089,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -10104,7 +10104,7 @@ export const SNAPSHOT: unknown = {
    "method": "judge",
    "effective": {
     "tier": "T2",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "high",
     "owner": "judge",
     "reason": "feature; sonnet high eligible",
@@ -10116,8 +10116,8 @@ export const SNAPSHOT: unknown = {
      "lowPenaltyPoint": false,
      "reason": "same route",
      "economics": {
-      "current": "claude-sonnet-5-5/high",
-      "candidate": "claude-sonnet-5-5/high",
+      "current": "claude-sonnet-5-6/high",
+      "candidate": "claude-sonnet-5-6/high",
       "prefixTokens": 30000,
       "writePenaltyUsd": 0,
       "ttlMs": 3600000,
@@ -10267,7 +10267,7 @@ export const SNAPSHOT: unknown = {
        "route": {
         "tier": "T2",
         "family": "sonnet",
-        "model": "claude-sonnet-5-5",
+        "model": "claude-sonnet-5-6",
         "effort": "high"
        },
        "running": "high"
@@ -10275,7 +10275,7 @@ export const SNAPSHOT: unknown = {
       "usable": {
        "tier": "T2",
        "family": "sonnet",
-       "model": "claude-sonnet-5-5",
+       "model": "claude-sonnet-5-6",
        "effort": "high"
       },
       "appEffort": "medium",
@@ -10295,7 +10295,7 @@ export const SNAPSHOT: unknown = {
       },
       "switching": {
        "cache": {
-        "model": "claude-sonnet-5-5",
+        "model": "claude-sonnet-5-6",
         "effort": "high",
         "prefixTokens": 30000,
         "lastRequestAt": 1000000,
@@ -10367,8 +10367,8 @@ export const SNAPSHOT: unknown = {
        },
        "prices": {
         "provider": "anthropic",
-        "source": "platform.claude.com pricing (Opus 5.5, Sonnet 5.5, Haiku 5.5 list prices)",
-        "checkedAt": "2026-10-17",
+        "source": "platform.claude.com pricing (Opus 5.6, Sonnet 5.6, Haiku 5.5 list prices; 5.5 prices are the same)",
+        "checkedAt": "2026-12-29",
         "rates": {
          "opus": {
           "input": 4,
@@ -10410,7 +10410,7 @@ export const SNAPSHOT: unknown = {
      "provenance": {
       "schema": 1,
       "fingerprint": "FP",
-      "priceBook": "anthropic 2026-10-17",
+      "priceBook": "anthropic 2026-12-29",
       "flags": {
        "executor": false,
        "learning": false,
@@ -10470,7 +10470,7 @@ export const SNAPSHOT: unknown = {
     "basis": "measured"
    },
    "cache": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "high",
     "prefixTokens": 30000,
     "effortSharesCache": true,
@@ -10486,18 +10486,18 @@ export const SNAPSHOT: unknown = {
    "index": 0,
    "taskId": "task-1000000-2",
    "app": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "medium"
    },
    "sent": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "high"
    },
    "owner": "judge",
    "effortApplied": true,
    "effortWhy": "effort shares the cache",
    "answered": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "thinking": null
    },
    "usage": {
@@ -10510,7 +10510,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.00695,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "application": {
     "requested": "high",
@@ -10530,7 +10530,7 @@ export const SNAPSHOT: unknown = {
    "requests": 1,
    "durationMs": 10,
    "usage": {
-    "claude-sonnet-5-5": {
+    "claude-sonnet-5-6": {
      "input": 500,
      "output": 300,
      "cacheRead": 29500,
@@ -10541,7 +10541,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.00695,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "checks": {
     "pass": 0,
@@ -10580,7 +10580,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -10605,7 +10605,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -10620,7 +10620,7 @@ export const SNAPSHOT: unknown = {
    "method": "judge",
    "effective": {
     "tier": "T2",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "high",
     "owner": "judge",
     "reason": "feature; sonnet high eligible",
@@ -10632,8 +10632,8 @@ export const SNAPSHOT: unknown = {
      "lowPenaltyPoint": false,
      "reason": "same route",
      "economics": {
-      "current": "claude-sonnet-5-5/high",
-      "candidate": "claude-sonnet-5-5/high",
+      "current": "claude-sonnet-5-6/high",
+      "candidate": "claude-sonnet-5-6/high",
       "prefixTokens": 30000,
       "writePenaltyUsd": 0,
       "ttlMs": 3600000,
@@ -10783,7 +10783,7 @@ export const SNAPSHOT: unknown = {
        "route": {
         "tier": "T2",
         "family": "sonnet",
-        "model": "claude-sonnet-5-5",
+        "model": "claude-sonnet-5-6",
         "effort": "high"
        },
        "running": "high"
@@ -10791,7 +10791,7 @@ export const SNAPSHOT: unknown = {
       "usable": {
        "tier": "T2",
        "family": "sonnet",
-       "model": "claude-sonnet-5-5",
+       "model": "claude-sonnet-5-6",
        "effort": "high"
       },
       "appEffort": "medium",
@@ -10811,7 +10811,7 @@ export const SNAPSHOT: unknown = {
       },
       "switching": {
        "cache": {
-        "model": "claude-sonnet-5-5",
+        "model": "claude-sonnet-5-6",
         "effort": "high",
         "prefixTokens": 30000,
         "lastRequestAt": 1000000,
@@ -10883,8 +10883,8 @@ export const SNAPSHOT: unknown = {
        },
        "prices": {
         "provider": "anthropic",
-        "source": "platform.claude.com pricing (Opus 5.5, Sonnet 5.5, Haiku 5.5 list prices)",
-        "checkedAt": "2026-10-17",
+        "source": "platform.claude.com pricing (Opus 5.6, Sonnet 5.6, Haiku 5.5 list prices; 5.5 prices are the same)",
+        "checkedAt": "2026-12-29",
         "rates": {
          "opus": {
           "input": 4,
@@ -10926,7 +10926,7 @@ export const SNAPSHOT: unknown = {
      "provenance": {
       "schema": 1,
       "fingerprint": "FP",
-      "priceBook": "anthropic 2026-10-17",
+      "priceBook": "anthropic 2026-12-29",
       "flags": {
        "executor": false,
        "learning": false,
@@ -10986,7 +10986,7 @@ export const SNAPSHOT: unknown = {
     "basis": "measured"
    },
    "cache": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "high",
     "prefixTokens": 30000,
     "effortSharesCache": true,
@@ -11002,18 +11002,18 @@ export const SNAPSHOT: unknown = {
    "index": 0,
    "taskId": "task-1000000-3",
    "app": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "medium"
    },
    "sent": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "high"
    },
    "owner": "judge",
    "effortApplied": true,
    "effortWhy": "effort shares the cache",
    "answered": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "thinking": null
    },
    "usage": {
@@ -11026,7 +11026,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.00695,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "application": {
     "requested": "high",
@@ -11046,7 +11046,7 @@ export const SNAPSHOT: unknown = {
    "requests": 1,
    "durationMs": 10,
    "usage": {
-    "claude-sonnet-5-5": {
+    "claude-sonnet-5-6": {
      "input": 500,
      "output": 300,
      "cacheRead": 29500,
@@ -11057,7 +11057,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.00695,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "checks": {
     "pass": 0,
@@ -11087,7 +11087,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -11112,7 +11112,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -11127,7 +11127,7 @@ export const SNAPSHOT: unknown = {
    "method": "judge",
    "effective": {
     "tier": "T2",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "high",
     "owner": "judge",
     "reason": "feature; sonnet high eligible",
@@ -11140,7 +11140,7 @@ export const SNAPSHOT: unknown = {
      "reason": "first route",
      "economics": {
       "current": null,
-      "candidate": "claude-sonnet-5-5/high",
+      "candidate": "claude-sonnet-5-6/high",
       "prefixTokens": 0,
       "writePenaltyUsd": 0,
       "ttlMs": 3600000,
@@ -11372,8 +11372,8 @@ export const SNAPSHOT: unknown = {
        },
        "prices": {
         "provider": "anthropic",
-        "source": "platform.claude.com pricing (Opus 5.5, Sonnet 5.5, Haiku 5.5 list prices)",
-        "checkedAt": "2026-10-17",
+        "source": "platform.claude.com pricing (Opus 5.6, Sonnet 5.6, Haiku 5.5 list prices; 5.5 prices are the same)",
+        "checkedAt": "2026-12-29",
         "rates": {
          "opus": {
           "input": 4,
@@ -11414,7 +11414,7 @@ export const SNAPSHOT: unknown = {
      "provenance": {
       "schema": 1,
       "fingerprint": "FP",
-      "priceBook": "anthropic 2026-10-17",
+      "priceBook": "anthropic 2026-12-29",
       "flags": {
        "executor": false,
        "learning": false,
@@ -11490,18 +11490,18 @@ export const SNAPSHOT: unknown = {
    "index": 0,
    "taskId": "task-1000000-1",
    "app": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "medium"
    },
    "sent": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "high"
    },
    "owner": "judge",
    "effortApplied": true,
    "effortWhy": "effort shares the cache",
    "answered": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "thinking": null
    },
    "usage": {
@@ -11514,7 +11514,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.00695,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "application": {
     "requested": "high",
@@ -11577,7 +11577,7 @@ export const SNAPSHOT: unknown = {
    "requests": 1,
    "durationMs": 10,
    "usage": {
-    "claude-sonnet-5-5": {
+    "claude-sonnet-5-6": {
      "input": 500,
      "output": 300,
      "cacheRead": 29500,
@@ -11588,7 +11588,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.00695,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "checks": {
     "pass": 0,
@@ -11627,7 +11627,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -11652,7 +11652,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -11677,7 +11677,7 @@ export const SNAPSHOT: unknown = {
    "method": "judge",
    "effective": {
     "tier": "T2",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "xhigh",
     "owner": "judge",
     "reason": "feature; sonnet xhigh eligible",
@@ -11689,8 +11689,8 @@ export const SNAPSHOT: unknown = {
      "lowPenaltyPoint": false,
      "reason": "effort change on the same model",
      "economics": {
-      "current": "claude-sonnet-5-5/high",
-      "candidate": "claude-sonnet-5-5/xhigh",
+      "current": "claude-sonnet-5-6/high",
+      "candidate": "claude-sonnet-5-6/xhigh",
       "prefixTokens": 30000,
       "writePenaltyUsd": 0,
       "ttlMs": 3600000,
@@ -11854,7 +11854,7 @@ export const SNAPSHOT: unknown = {
        "route": {
         "tier": "T2",
         "family": "sonnet",
-        "model": "claude-sonnet-5-5",
+        "model": "claude-sonnet-5-6",
         "effort": "high"
        },
        "running": "high"
@@ -11862,7 +11862,7 @@ export const SNAPSHOT: unknown = {
       "usable": {
        "tier": "T2",
        "family": "sonnet",
-       "model": "claude-sonnet-5-5",
+       "model": "claude-sonnet-5-6",
        "effort": "high"
       },
       "appEffort": "medium",
@@ -11886,7 +11886,7 @@ export const SNAPSHOT: unknown = {
       },
       "switching": {
        "cache": {
-        "model": "claude-sonnet-5-5",
+        "model": "claude-sonnet-5-6",
         "effort": "high",
         "prefixTokens": 30000,
         "lastRequestAt": 1000000,
@@ -11958,8 +11958,8 @@ export const SNAPSHOT: unknown = {
        },
        "prices": {
         "provider": "anthropic",
-        "source": "platform.claude.com pricing (Opus 5.5, Sonnet 5.5, Haiku 5.5 list prices)",
-        "checkedAt": "2026-10-17",
+        "source": "platform.claude.com pricing (Opus 5.6, Sonnet 5.6, Haiku 5.5 list prices; 5.5 prices are the same)",
+        "checkedAt": "2026-12-29",
         "rates": {
          "opus": {
           "input": 4,
@@ -12003,7 +12003,7 @@ export const SNAPSHOT: unknown = {
      "provenance": {
       "schema": 1,
       "fingerprint": "FP",
-      "priceBook": "anthropic 2026-10-17",
+      "priceBook": "anthropic 2026-12-29",
       "flags": {
        "executor": false,
        "learning": false,
@@ -12061,7 +12061,7 @@ export const SNAPSHOT: unknown = {
     "basis": "measured"
    },
    "cache": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "high",
     "prefixTokens": 30000,
     "effortSharesCache": true,
@@ -12077,18 +12077,18 @@ export const SNAPSHOT: unknown = {
    "index": 0,
    "taskId": "task-1000000-1",
    "app": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "medium"
    },
    "sent": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "xhigh"
    },
    "owner": "judge",
    "effortApplied": true,
    "effortWhy": "effort shares the cache",
    "answered": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "thinking": null
    },
    "usage": {
@@ -12101,7 +12101,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.00695,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "application": {
     "requested": "xhigh",
@@ -12121,7 +12121,7 @@ export const SNAPSHOT: unknown = {
    "requests": 1,
    "durationMs": 10,
    "usage": {
-    "claude-sonnet-5-5": {
+    "claude-sonnet-5-6": {
      "input": 500,
      "output": 300,
      "cacheRead": 29500,
@@ -12132,7 +12132,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.00695,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "checks": {
     "pass": 0,
@@ -12162,7 +12162,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -12187,7 +12187,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -12202,7 +12202,7 @@ export const SNAPSHOT: unknown = {
    "method": "judge",
    "effective": {
     "tier": "T2",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "high",
     "owner": "judge",
     "reason": "feature; sonnet high eligible",
@@ -12215,7 +12215,7 @@ export const SNAPSHOT: unknown = {
      "reason": "first route",
      "economics": {
       "current": null,
-      "candidate": "claude-sonnet-5-5/high",
+      "candidate": "claude-sonnet-5-6/high",
       "prefixTokens": 0,
       "writePenaltyUsd": 0,
       "ttlMs": 3600000,
@@ -12447,8 +12447,8 @@ export const SNAPSHOT: unknown = {
        },
        "prices": {
         "provider": "anthropic",
-        "source": "platform.claude.com pricing (Opus 5.5, Sonnet 5.5, Haiku 5.5 list prices)",
-        "checkedAt": "2026-10-17",
+        "source": "platform.claude.com pricing (Opus 5.6, Sonnet 5.6, Haiku 5.5 list prices; 5.5 prices are the same)",
+        "checkedAt": "2026-12-29",
         "rates": {
          "opus": {
           "input": 4,
@@ -12489,7 +12489,7 @@ export const SNAPSHOT: unknown = {
      "provenance": {
       "schema": 1,
       "fingerprint": "FP",
-      "priceBook": "anthropic 2026-10-17",
+      "priceBook": "anthropic 2026-12-29",
       "flags": {
        "executor": false,
        "learning": false,
@@ -12565,18 +12565,18 @@ export const SNAPSHOT: unknown = {
    "index": 0,
    "taskId": "task-1000000-1",
    "app": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "medium"
    },
    "sent": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "high"
    },
    "owner": "judge",
    "effortApplied": true,
    "effortWhy": "effort shares the cache",
    "answered": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "thinking": null
    },
    "usage": {
@@ -12589,7 +12589,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.01595,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "application": {
     "requested": "high",
@@ -12609,7 +12609,7 @@ export const SNAPSHOT: unknown = {
    "requests": 1,
    "durationMs": 10,
    "usage": {
-    "claude-sonnet-5-5": {
+    "claude-sonnet-5-6": {
      "input": 500,
      "output": 300,
      "cacheRead": 29500,
@@ -12620,7 +12620,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.00695,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "checks": {
     "pass": 0,
@@ -12659,7 +12659,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -12684,7 +12684,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -12709,7 +12709,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -12750,7 +12750,7 @@ export const SNAPSHOT: unknown = {
    "method": "judge",
    "effective": {
     "tier": "T2",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "high",
     "owner": "quality-escalation",
     "reason": "consult Opus instead of a switch: consult $0.252 vs switch $1.187 (estimate, R=6)",
@@ -12913,7 +12913,7 @@ export const SNAPSHOT: unknown = {
        "route": {
         "tier": "T2",
         "family": "sonnet",
-        "model": "claude-sonnet-5-5",
+        "model": "claude-sonnet-5-6",
         "effort": "high"
        },
        "running": "high"
@@ -12921,7 +12921,7 @@ export const SNAPSHOT: unknown = {
       "usable": {
        "tier": "T2",
        "family": "sonnet",
-       "model": "claude-sonnet-5-5",
+       "model": "claude-sonnet-5-6",
        "effort": "high"
       },
       "appEffort": "medium",
@@ -12945,7 +12945,7 @@ export const SNAPSHOT: unknown = {
       },
       "switching": {
        "cache": {
-        "model": "claude-sonnet-5-5",
+        "model": "claude-sonnet-5-6",
         "effort": "high",
         "prefixTokens": 120000,
         "lastRequestAt": 1000000,
@@ -13017,8 +13017,8 @@ export const SNAPSHOT: unknown = {
        },
        "prices": {
         "provider": "anthropic",
-        "source": "platform.claude.com pricing (Opus 5.5, Sonnet 5.5, Haiku 5.5 list prices)",
-        "checkedAt": "2026-10-17",
+        "source": "platform.claude.com pricing (Opus 5.6, Sonnet 5.6, Haiku 5.5 list prices; 5.5 prices are the same)",
+        "checkedAt": "2026-12-29",
         "rates": {
          "opus": {
           "input": 4,
@@ -13062,7 +13062,7 @@ export const SNAPSHOT: unknown = {
      "provenance": {
       "schema": 1,
       "fingerprint": "FP",
-      "priceBook": "anthropic 2026-10-17",
+      "priceBook": "anthropic 2026-12-29",
       "flags": {
        "executor": false,
        "learning": false,
@@ -13119,7 +13119,7 @@ export const SNAPSHOT: unknown = {
     "basis": "measured"
    },
    "cache": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "high",
     "prefixTokens": 120000,
     "effortSharesCache": true,
@@ -13135,18 +13135,18 @@ export const SNAPSHOT: unknown = {
    "index": 0,
    "taskId": "task-1000000-1",
    "app": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "medium"
    },
    "sent": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "high"
    },
    "owner": "quality-escalation",
    "effortApplied": true,
    "effortWhy": "effort shares the cache",
    "answered": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "thinking": null
    },
    "usage": {
@@ -13159,7 +13159,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.01595,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "application": {
     "requested": "high",
@@ -13179,7 +13179,7 @@ export const SNAPSHOT: unknown = {
    "requests": 1,
    "durationMs": 10,
    "usage": {
-    "claude-sonnet-5-5": {
+    "claude-sonnet-5-6": {
      "input": 500,
      "output": 300,
      "cacheRead": 29500,
@@ -13190,7 +13190,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.00695,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "checks": {
     "pass": 0,
@@ -13220,7 +13220,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -13245,7 +13245,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -13260,7 +13260,7 @@ export const SNAPSHOT: unknown = {
    "method": "judge",
    "effective": {
     "tier": "T2",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "high",
     "owner": "judge",
     "reason": "feature; sonnet high eligible",
@@ -13273,7 +13273,7 @@ export const SNAPSHOT: unknown = {
      "reason": "first route",
      "economics": {
       "current": null,
-      "candidate": "claude-sonnet-5-5/high",
+      "candidate": "claude-sonnet-5-6/high",
       "prefixTokens": 0,
       "writePenaltyUsd": 0,
       "ttlMs": 3600000,
@@ -13507,8 +13507,8 @@ export const SNAPSHOT: unknown = {
        },
        "prices": {
         "provider": "anthropic",
-        "source": "platform.claude.com pricing (Opus 5.5, Sonnet 5.5, Haiku 5.5 list prices)",
-        "checkedAt": "2026-10-17",
+        "source": "platform.claude.com pricing (Opus 5.6, Sonnet 5.6, Haiku 5.5 list prices; 5.5 prices are the same)",
+        "checkedAt": "2026-12-29",
         "rates": {
          "opus": {
           "input": 4,
@@ -13549,7 +13549,7 @@ export const SNAPSHOT: unknown = {
      "provenance": {
       "schema": 1,
       "fingerprint": "FP",
-      "priceBook": "anthropic 2026-10-17",
+      "priceBook": "anthropic 2026-12-29",
       "flags": {
        "executor": true,
        "learning": false,
@@ -13601,18 +13601,18 @@ export const SNAPSHOT: unknown = {
    "index": 0,
    "taskId": "task-1000000-1",
    "app": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "medium"
    },
    "sent": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "high"
    },
    "owner": "judge",
    "effortApplied": true,
    "effortWhy": "effort shares the cache",
    "answered": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "thinking": null
    },
    "usage": {
@@ -13625,7 +13625,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.00695,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "application": {
     "requested": "high",
@@ -13645,7 +13645,7 @@ export const SNAPSHOT: unknown = {
    "requests": 1,
    "durationMs": 10,
    "usage": {
-    "claude-sonnet-5-5": {
+    "claude-sonnet-5-6": {
      "input": 500,
      "output": 300,
      "cacheRead": 29500,
@@ -13656,7 +13656,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.00695,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "checks": {
     "pass": 0,
@@ -13698,7 +13698,7 @@ export const SNAPSHOT: unknown = {
    "method": "continuation",
    "effective": {
     "tier": "T2",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "high",
     "owner": "continuation",
     "reason": "short go-ahead keeps the task; sonnet high eligible",
@@ -13710,8 +13710,8 @@ export const SNAPSHOT: unknown = {
      "lowPenaltyPoint": false,
      "reason": "same route",
      "economics": {
-      "current": "claude-sonnet-5-5/high",
-      "candidate": "claude-sonnet-5-5/high",
+      "current": "claude-sonnet-5-6/high",
+      "candidate": "claude-sonnet-5-6/high",
       "prefixTokens": 30000,
       "writePenaltyUsd": 0,
       "ttlMs": 3600000,
@@ -13830,7 +13830,7 @@ export const SNAPSHOT: unknown = {
        "route": {
         "tier": "T2",
         "family": "sonnet",
-        "model": "claude-sonnet-5-5",
+        "model": "claude-sonnet-5-6",
         "effort": "high"
        },
        "running": "high"
@@ -13838,7 +13838,7 @@ export const SNAPSHOT: unknown = {
       "usable": {
        "tier": "T2",
        "family": "sonnet",
-       "model": "claude-sonnet-5-5",
+       "model": "claude-sonnet-5-6",
        "effort": "high"
       },
       "appEffort": "medium",
@@ -13862,7 +13862,7 @@ export const SNAPSHOT: unknown = {
       },
       "switching": {
        "cache": {
-        "model": "claude-sonnet-5-5",
+        "model": "claude-sonnet-5-6",
         "effort": "high",
         "prefixTokens": 30000,
         "lastRequestAt": 1000000,
@@ -13934,8 +13934,8 @@ export const SNAPSHOT: unknown = {
        },
        "prices": {
         "provider": "anthropic",
-        "source": "platform.claude.com pricing (Opus 5.5, Sonnet 5.5, Haiku 5.5 list prices)",
-        "checkedAt": "2026-10-17",
+        "source": "platform.claude.com pricing (Opus 5.6, Sonnet 5.6, Haiku 5.5 list prices; 5.5 prices are the same)",
+        "checkedAt": "2026-12-29",
         "rates": {
          "opus": {
           "input": 4,
@@ -13977,7 +13977,7 @@ export const SNAPSHOT: unknown = {
      "provenance": {
       "schema": 1,
       "fingerprint": "FP",
-      "priceBook": "anthropic 2026-10-17",
+      "priceBook": "anthropic 2026-12-29",
       "flags": {
        "executor": true,
        "learning": false,
@@ -14010,7 +14010,7 @@ export const SNAPSHOT: unknown = {
     "basis": "measured"
    },
    "cache": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "high",
     "prefixTokens": 30000,
     "effortSharesCache": true,
@@ -14026,18 +14026,18 @@ export const SNAPSHOT: unknown = {
    "index": 0,
    "taskId": "task-1000000-1",
    "app": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "medium"
    },
    "sent": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "high"
    },
    "owner": "continuation",
    "effortApplied": true,
    "effortWhy": "effort shares the cache",
    "answered": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "thinking": null
    },
    "usage": {
@@ -14050,7 +14050,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.00695,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "application": {
     "requested": "high",
@@ -14070,7 +14070,7 @@ export const SNAPSHOT: unknown = {
    "requests": 1,
    "durationMs": 10,
    "usage": {
-    "claude-sonnet-5-5": {
+    "claude-sonnet-5-6": {
      "input": 500,
      "output": 300,
      "cacheRead": 29500,
@@ -14081,7 +14081,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.00695,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "checks": {
     "pass": 0,
@@ -14112,7 +14112,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -14137,7 +14137,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -14152,7 +14152,7 @@ export const SNAPSHOT: unknown = {
    "method": "judge",
    "effective": {
     "tier": "T2",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "high",
     "owner": "judge",
     "reason": "feature; sonnet high eligible",
@@ -14165,7 +14165,7 @@ export const SNAPSHOT: unknown = {
      "reason": "first route",
      "economics": {
       "current": null,
-      "candidate": "claude-sonnet-5-5/high",
+      "candidate": "claude-sonnet-5-6/high",
       "prefixTokens": 0,
       "writePenaltyUsd": 0,
       "ttlMs": 3600000,
@@ -14397,8 +14397,8 @@ export const SNAPSHOT: unknown = {
        },
        "prices": {
         "provider": "anthropic",
-        "source": "platform.claude.com pricing (Opus 5.5, Sonnet 5.5, Haiku 5.5 list prices)",
-        "checkedAt": "2026-10-17",
+        "source": "platform.claude.com pricing (Opus 5.6, Sonnet 5.6, Haiku 5.5 list prices; 5.5 prices are the same)",
+        "checkedAt": "2026-12-29",
         "rates": {
          "opus": {
           "input": 4,
@@ -14439,7 +14439,7 @@ export const SNAPSHOT: unknown = {
      "provenance": {
       "schema": 1,
       "fingerprint": "FP",
-      "priceBook": "anthropic 2026-10-17",
+      "priceBook": "anthropic 2026-12-29",
       "flags": {
        "executor": false,
        "learning": true,
@@ -14515,18 +14515,18 @@ export const SNAPSHOT: unknown = {
    "index": 0,
    "taskId": "task-1000000-1",
    "app": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "medium"
    },
    "sent": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "high"
    },
    "owner": "judge",
    "effortApplied": true,
    "effortWhy": "effort shares the cache",
    "answered": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "thinking": null
    },
    "usage": {
@@ -14539,7 +14539,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.00695,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "application": {
     "requested": "high",
@@ -14559,7 +14559,7 @@ export const SNAPSHOT: unknown = {
    "requests": 1,
    "durationMs": 10,
    "usage": {
-    "claude-sonnet-5-5": {
+    "claude-sonnet-5-6": {
      "input": 500,
      "output": 300,
      "cacheRead": 29500,
@@ -14570,7 +14570,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.00695,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "checks": {
     "pass": 0,
@@ -14609,7 +14609,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -14634,7 +14634,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -14649,7 +14649,7 @@ export const SNAPSHOT: unknown = {
    "method": "judge",
    "effective": {
     "tier": "T2",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "high",
     "owner": "judge",
     "reason": "feature; sonnet high eligible",
@@ -14661,8 +14661,8 @@ export const SNAPSHOT: unknown = {
      "lowPenaltyPoint": false,
      "reason": "same route",
      "economics": {
-      "current": "claude-sonnet-5-5/high",
-      "candidate": "claude-sonnet-5-5/high",
+      "current": "claude-sonnet-5-6/high",
+      "candidate": "claude-sonnet-5-6/high",
       "prefixTokens": 30000,
       "writePenaltyUsd": 0,
       "ttlMs": 3600000,
@@ -14812,7 +14812,7 @@ export const SNAPSHOT: unknown = {
        "route": {
         "tier": "T2",
         "family": "sonnet",
-        "model": "claude-sonnet-5-5",
+        "model": "claude-sonnet-5-6",
         "effort": "high"
        },
        "running": "high"
@@ -14820,7 +14820,7 @@ export const SNAPSHOT: unknown = {
       "usable": {
        "tier": "T2",
        "family": "sonnet",
-       "model": "claude-sonnet-5-5",
+       "model": "claude-sonnet-5-6",
        "effort": "high"
       },
       "appEffort": "medium",
@@ -14840,7 +14840,7 @@ export const SNAPSHOT: unknown = {
       },
       "switching": {
        "cache": {
-        "model": "claude-sonnet-5-5",
+        "model": "claude-sonnet-5-6",
         "effort": "high",
         "prefixTokens": 30000,
         "lastRequestAt": 1000000,
@@ -14912,8 +14912,8 @@ export const SNAPSHOT: unknown = {
        },
        "prices": {
         "provider": "anthropic",
-        "source": "platform.claude.com pricing (Opus 5.5, Sonnet 5.5, Haiku 5.5 list prices)",
-        "checkedAt": "2026-10-17",
+        "source": "platform.claude.com pricing (Opus 5.6, Sonnet 5.6, Haiku 5.5 list prices; 5.5 prices are the same)",
+        "checkedAt": "2026-12-29",
         "rates": {
          "opus": {
           "input": 4,
@@ -14955,7 +14955,7 @@ export const SNAPSHOT: unknown = {
      "provenance": {
       "schema": 1,
       "fingerprint": "FP",
-      "priceBook": "anthropic 2026-10-17",
+      "priceBook": "anthropic 2026-12-29",
       "flags": {
        "executor": false,
        "learning": true,
@@ -15015,7 +15015,7 @@ export const SNAPSHOT: unknown = {
     "basis": "measured"
    },
    "cache": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "high",
     "prefixTokens": 30000,
     "effortSharesCache": true,
@@ -15031,18 +15031,18 @@ export const SNAPSHOT: unknown = {
    "index": 0,
    "taskId": "task-1000000-2",
    "app": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "medium"
    },
    "sent": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "high"
    },
    "owner": "judge",
    "effortApplied": true,
    "effortWhy": "effort shares the cache",
    "answered": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "thinking": null
    },
    "usage": {
@@ -15055,7 +15055,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.00695,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "application": {
     "requested": "high",
@@ -15075,7 +15075,7 @@ export const SNAPSHOT: unknown = {
    "requests": 1,
    "durationMs": 10,
    "usage": {
-    "claude-sonnet-5-5": {
+    "claude-sonnet-5-6": {
      "input": 500,
      "output": 300,
      "cacheRead": 29500,
@@ -15086,7 +15086,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.00695,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "checks": {
     "pass": 0,
@@ -15125,7 +15125,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -15150,7 +15150,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -15165,7 +15165,7 @@ export const SNAPSHOT: unknown = {
    "method": "judge",
    "effective": {
     "tier": "T2",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "high",
     "owner": "judge",
     "reason": "feature; sonnet high eligible",
@@ -15177,8 +15177,8 @@ export const SNAPSHOT: unknown = {
      "lowPenaltyPoint": false,
      "reason": "same route",
      "economics": {
-      "current": "claude-sonnet-5-5/high",
-      "candidate": "claude-sonnet-5-5/high",
+      "current": "claude-sonnet-5-6/high",
+      "candidate": "claude-sonnet-5-6/high",
       "prefixTokens": 30000,
       "writePenaltyUsd": 0,
       "ttlMs": 3600000,
@@ -15328,7 +15328,7 @@ export const SNAPSHOT: unknown = {
        "route": {
         "tier": "T2",
         "family": "sonnet",
-        "model": "claude-sonnet-5-5",
+        "model": "claude-sonnet-5-6",
         "effort": "high"
        },
        "running": "high"
@@ -15336,7 +15336,7 @@ export const SNAPSHOT: unknown = {
       "usable": {
        "tier": "T2",
        "family": "sonnet",
-       "model": "claude-sonnet-5-5",
+       "model": "claude-sonnet-5-6",
        "effort": "high"
       },
       "appEffort": "medium",
@@ -15356,7 +15356,7 @@ export const SNAPSHOT: unknown = {
       },
       "switching": {
        "cache": {
-        "model": "claude-sonnet-5-5",
+        "model": "claude-sonnet-5-6",
         "effort": "high",
         "prefixTokens": 30000,
         "lastRequestAt": 1000000,
@@ -15428,8 +15428,8 @@ export const SNAPSHOT: unknown = {
        },
        "prices": {
         "provider": "anthropic",
-        "source": "platform.claude.com pricing (Opus 5.5, Sonnet 5.5, Haiku 5.5 list prices)",
-        "checkedAt": "2026-10-17",
+        "source": "platform.claude.com pricing (Opus 5.6, Sonnet 5.6, Haiku 5.5 list prices; 5.5 prices are the same)",
+        "checkedAt": "2026-12-29",
         "rates": {
          "opus": {
           "input": 4,
@@ -15471,7 +15471,7 @@ export const SNAPSHOT: unknown = {
      "provenance": {
       "schema": 1,
       "fingerprint": "FP",
-      "priceBook": "anthropic 2026-10-17",
+      "priceBook": "anthropic 2026-12-29",
       "flags": {
        "executor": false,
        "learning": true,
@@ -15531,7 +15531,7 @@ export const SNAPSHOT: unknown = {
     "basis": "measured"
    },
    "cache": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "high",
     "prefixTokens": 30000,
     "effortSharesCache": true,
@@ -15547,18 +15547,18 @@ export const SNAPSHOT: unknown = {
    "index": 0,
    "taskId": "task-1000000-3",
    "app": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "medium"
    },
    "sent": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "high"
    },
    "owner": "judge",
    "effortApplied": true,
    "effortWhy": "effort shares the cache",
    "answered": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "thinking": null
    },
    "usage": {
@@ -15571,7 +15571,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.00695,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "application": {
     "requested": "high",
@@ -15591,7 +15591,7 @@ export const SNAPSHOT: unknown = {
    "requests": 1,
    "durationMs": 10,
    "usage": {
-    "claude-sonnet-5-5": {
+    "claude-sonnet-5-6": {
      "input": 500,
      "output": 300,
      "cacheRead": 29500,
@@ -15602,7 +15602,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.00695,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "checks": {
     "pass": 0,
@@ -15641,7 +15641,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -15666,7 +15666,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -15699,7 +15699,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -15724,7 +15724,7 @@ export const SNAPSHOT: unknown = {
    "method": "judge",
    "effective": {
     "tier": "T3",
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "effort": "high",
     "owner": "quality-escalation",
     "reason": "floor T3: sonnet high is ruled out for this task (ineligible)",
@@ -15736,8 +15736,8 @@ export const SNAPSHOT: unknown = {
      "lowPenaltyPoint": false,
      "reason": "mandatory quality floor",
      "economics": {
-      "current": "claude-sonnet-5-5/high",
-      "candidate": "claude-opus-5-5/high",
+      "current": "claude-sonnet-5-6/high",
+      "candidate": "claude-opus-5-6/high",
       "prefixTokens": 30000,
       "writePenaltyUsd": 0.237,
       "ttlMs": 3600000,
@@ -15906,7 +15906,7 @@ export const SNAPSHOT: unknown = {
        "route": {
         "tier": "T2",
         "family": "sonnet",
-        "model": "claude-sonnet-5-5",
+        "model": "claude-sonnet-5-6",
         "effort": "high"
        },
        "running": "high"
@@ -15914,7 +15914,7 @@ export const SNAPSHOT: unknown = {
       "usable": {
        "tier": "T2",
        "family": "sonnet",
-       "model": "claude-sonnet-5-5",
+       "model": "claude-sonnet-5-6",
        "effort": "high"
       },
       "appEffort": "medium",
@@ -15936,7 +15936,7 @@ export const SNAPSHOT: unknown = {
       },
       "switching": {
        "cache": {
-        "model": "claude-sonnet-5-5",
+        "model": "claude-sonnet-5-6",
         "effort": "high",
         "prefixTokens": 30000,
         "lastRequestAt": 1000000,
@@ -16008,8 +16008,8 @@ export const SNAPSHOT: unknown = {
        },
        "prices": {
         "provider": "anthropic",
-        "source": "platform.claude.com pricing (Opus 5.5, Sonnet 5.5, Haiku 5.5 list prices)",
-        "checkedAt": "2026-10-17",
+        "source": "platform.claude.com pricing (Opus 5.6, Sonnet 5.6, Haiku 5.5 list prices; 5.5 prices are the same)",
+        "checkedAt": "2026-12-29",
         "rates": {
          "opus": {
           "input": 4,
@@ -16051,7 +16051,7 @@ export const SNAPSHOT: unknown = {
      "provenance": {
       "schema": 1,
       "fingerprint": "FP",
-      "priceBook": "anthropic 2026-10-17",
+      "priceBook": "anthropic 2026-12-29",
       "flags": {
        "executor": false,
        "learning": true,
@@ -16105,7 +16105,7 @@ export const SNAPSHOT: unknown = {
     "basis": "measured"
    },
    "cache": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "high",
     "prefixTokens": 30000,
     "effortSharesCache": true,
@@ -16118,8 +16118,8 @@ export const SNAPSHOT: unknown = {
    "at": 1000000,
    "sessionId": "SESSION",
    "taskId": "task-1000000-4",
-   "from": "claude-sonnet-5-5",
-   "to": "claude-opus-5-5",
+   "from": "claude-sonnet-5-6",
+   "to": "claude-opus-5-6",
    "continuity": "kept",
    "prefixBefore": 30000,
    "prefixAfter": 30000,
@@ -16134,18 +16134,18 @@ export const SNAPSHOT: unknown = {
    "index": 0,
    "taskId": "task-1000000-4",
    "app": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "medium"
    },
    "sent": {
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "effort": "high"
    },
    "owner": "quality-escalation",
    "effortApplied": true,
    "effortWhy": "effort shares the cache",
    "answered": {
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "thinking": null
    },
    "usage": {
@@ -16158,7 +16158,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.0139,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "application": {
     "requested": "high",
@@ -16178,7 +16178,7 @@ export const SNAPSHOT: unknown = {
    "requests": 1,
    "durationMs": 10,
    "usage": {
-    "claude-sonnet-5-5": {
+    "claude-sonnet-5-6": {
      "input": 500,
      "output": 300,
      "cacheRead": 29500,
@@ -16189,7 +16189,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.00695,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "checks": {
     "pass": 0,
@@ -16228,7 +16228,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -16253,7 +16253,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -16278,7 +16278,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.000204,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    }
   },
   {
@@ -16301,7 +16301,7 @@ export const SNAPSHOT: unknown = {
    "method": "judge",
    "effective": {
     "tier": "T3",
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "effort": "high",
     "owner": "judge",
     "reason": "feature; opus high eligible",
@@ -16313,8 +16313,8 @@ export const SNAPSHOT: unknown = {
      "lowPenaltyPoint": false,
      "reason": "same route",
      "economics": {
-      "current": "claude-opus-5-5/high",
-      "candidate": "claude-opus-5-5/high",
+      "current": "claude-opus-5-6/high",
+      "candidate": "claude-opus-5-6/high",
       "prefixTokens": 30000,
       "writePenaltyUsd": 0,
       "ttlMs": 3600000,
@@ -16480,7 +16480,7 @@ export const SNAPSHOT: unknown = {
        "route": {
         "tier": "T3",
         "family": "opus",
-        "model": "claude-opus-5-5",
+        "model": "claude-opus-5-6",
         "effort": "high"
        },
        "running": "high"
@@ -16488,7 +16488,7 @@ export const SNAPSHOT: unknown = {
       "usable": {
        "tier": "T3",
        "family": "opus",
-       "model": "claude-opus-5-5",
+       "model": "claude-opus-5-6",
        "effort": "high"
       },
       "appEffort": "medium",
@@ -16510,7 +16510,7 @@ export const SNAPSHOT: unknown = {
       },
       "switching": {
        "cache": {
-        "model": "claude-opus-5-5",
+        "model": "claude-opus-5-6",
         "effort": "high",
         "prefixTokens": 30000,
         "lastRequestAt": 1000000,
@@ -16586,8 +16586,8 @@ export const SNAPSHOT: unknown = {
        },
        "prices": {
         "provider": "anthropic",
-        "source": "platform.claude.com pricing (Opus 5.5, Sonnet 5.5, Haiku 5.5 list prices)",
-        "checkedAt": "2026-10-17",
+        "source": "platform.claude.com pricing (Opus 5.6, Sonnet 5.6, Haiku 5.5 list prices; 5.5 prices are the same)",
+        "checkedAt": "2026-12-29",
         "rates": {
          "opus": {
           "input": 4,
@@ -16629,7 +16629,7 @@ export const SNAPSHOT: unknown = {
      "provenance": {
       "schema": 1,
       "fingerprint": "FP",
-      "priceBook": "anthropic 2026-10-17",
+      "priceBook": "anthropic 2026-12-29",
       "flags": {
        "executor": false,
        "learning": true,
@@ -16683,7 +16683,7 @@ export const SNAPSHOT: unknown = {
     "basis": "measured"
    },
    "cache": {
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "effort": "high",
     "prefixTokens": 30000,
     "effortSharesCache": true,
@@ -16699,18 +16699,18 @@ export const SNAPSHOT: unknown = {
    "index": 0,
    "taskId": "task-1000000-5",
    "app": {
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "effort": "medium"
    },
    "sent": {
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "effort": "high"
    },
    "owner": "judge",
    "effortApplied": true,
    "effortWhy": "effort shares the cache",
    "answered": {
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "thinking": null
    },
    "usage": {
@@ -16723,7 +16723,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.0139,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "application": {
     "requested": "high",
@@ -16743,7 +16743,7 @@ export const SNAPSHOT: unknown = {
    "requests": 1,
    "durationMs": 10,
    "usage": {
-    "claude-sonnet-5-5": {
+    "claude-sonnet-5-6": {
      "input": 500,
      "output": 300,
      "cacheRead": 29500,
@@ -16754,7 +16754,7 @@ export const SNAPSHOT: unknown = {
    "usd": {
     "value": 0.00695,
     "basis": "measured",
-    "source": "anthropic 2026-10-17"
+    "source": "anthropic 2026-12-29"
    },
    "checks": {
     "pass": 0,
