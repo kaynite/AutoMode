@@ -120,7 +120,7 @@ function Route() {
         ))}
       </div>
       <div style={{ marginTop: 'auto', opacity: bar, border: '2px solid #5b5394', borderRadius: 18, padding: '22px 26px', fontFamily: mono, fontSize: 27, background: '#120f26' }}>
-        <span style={{ color: C.violet, fontWeight: 600 }}>✦ Opus 5.5</span>
+        <span style={{ color: C.violet, fontWeight: 600 }}>✦ Opus 5.6</span>
         <span style={{ color: '#57508a' }}> · </span>High ↑<span style={{ color: '#57508a' }}> · </span>14%<span style={{ color: '#57508a' }}> · </span>cache 59m
         <div style={{ color: soft, marginTop: 8 }}>— the bar shows every route and why</div>
       </div>

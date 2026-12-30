@@ -42,7 +42,7 @@ const TURNS: Turn[] = [
     ],
     verb: 'Worked',
     secs: 18,
-    bar: { model: 'Sonnet 5.5', effort: 'Medium', up: true, ctx: '9%', cost: '$0.19', why: 'Clear edit across files, tests to run' },
+    bar: { model: 'Sonnet 5.6', effort: 'Medium', up: true, ctx: '9%', cost: '$0.19', why: 'Clear edit across files, tests to run' },
     status: 'sonnet medium · edit',
   },
   {
@@ -56,7 +56,7 @@ const TURNS: Turn[] = [
     ],
     verb: 'Sautéed',
     secs: 41,
-    bar: { model: 'Opus 5.5', effort: 'High', up: true, ctx: '14%', cost: '$0.58', why: 'floor T3: security and migration' },
+    bar: { model: 'Opus 5.6', effort: 'High', up: true, ctx: '14%', cost: '$0.58', why: 'floor T3: security and migration' },
     status: 'opus high · review passed',
   },
 ];
